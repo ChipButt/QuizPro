@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "sourceUpdatedAt": "2026-11-28T19:17:19.242Z",
-  "distinctQuestions": 1693,
-  "note": "Exact and punctuation-normalised question history. A human/semantic check is still required for rewordings that test the same fact.",
+  "distinctQuestions": 1712,
+  "note": "Exact and punctuation-normalised question history; Guess the Performer picture questions are distinguished by performer. A human/semantic check is still required for rewordings that test the same fact.",
   "questions": [
     {
       "question": "A filbert is another name for which nut?",
@@ -343,7 +343,193 @@
         {
           "quiz": "[Saved round]",
           "round": "Guess the Performer – 0001"
-        },
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Hugh Grant",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Tom Hanks",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Emily Blunt",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Robin Williams",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Sandra Bullock",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Nicolas Cage",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Arnold Schwarzenegger",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Meryl Streep",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Paul Rudd",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Eddie Redmayne",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Jennifer Lawrence",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Zendaya",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Judi Dench",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Zac Efron",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Jake Gyllenhaal",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Scarlett Johansson",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Emilia Clarke",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Matt Damon",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Mckenna Grace",
+      "occurrences": [
         {
           "quiz": "[Saved round]",
           "round": "Guess the Performer"
