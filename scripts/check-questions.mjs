@@ -35,6 +35,8 @@ export function checkQuestion(candidate, history, { limit = 8 } = {}) {
   for (const entry of history.questions ?? []) {
     const existingQuestion = String(entry.question ?? "");
     const exact = normalizedQuestion === normalize(existingQuestion);
+    // This picture-round prompt is shared intentionally. A different performer is not a duplicate.
+    if (exact && normalizedQuestion === 'guess the performer' && answer && entry.answer && normalize(answer.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) !== normalize(String(entry.answer).normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) continue;
     const wordScore = overlap(candidateTerms, terms(existingQuestion));
     const phraseScore = dice(question, existingQuestion);
     const sameAnswer = Boolean(normalizedAnswer && normalizedAnswer === normalize(entry.answer));

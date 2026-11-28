@@ -7,6 +7,9 @@ on:
       - 'data/imports/import-guess-the-performer-0003.mjs'
       - 'data/imports/normalize-guess-the-performer-prompts.mjs'
       - '.github/workflows/import-guess-the-performer-0003.yml'
+      - 'scripts/build-question-history.mjs'
+      - 'scripts/check-questions.mjs'
+      - 'scripts/check-questions.test.mjs'
   workflow_dispatch:
 permissions:
   contents: write

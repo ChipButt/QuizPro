@@ -21,3 +21,11 @@ test("duplicate questions within a draft are reported", () => {
   const results = checkBatch([{question:"What is the capital of Australia?",answer:"Canberra"},{question:"What is the capital of Australia?",answer:"Canberra"}], {questions:[]});
   assert.equal(results[1].draftMatches[0].status, "duplicate");
 });
+
+ test("shared performer prompt allows different performers but blocks a reused performer", () => {
+  const pictureHistory={questions:[{question:"Guess the Performer",answer:"Renée Zellweger",occurrences:[]}]};
+  assert.equal(checkQuestion({question:"Guess the Performer",answer:"Dakota Fanning"},pictureHistory).status,"no-match-found");
+  assert.equal(checkQuestion({question:"Guess the Performer",answer:"Renee Zellweger"},pictureHistory).status,"duplicate");
+  const batch=checkBatch([{question:"Guess the Performer",answer:"Jack Black"},{question:"Guess the Performer",answer:"Seth Rogen"}],{questions:[]});
+  assert.equal(batch[1].draftMatches.length,0);
+});

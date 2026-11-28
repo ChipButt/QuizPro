@@ -5,9 +5,11 @@ const byQuestion = new Map();
 function add(question, quiz, round) {
   const text = String(question?.text ?? "").trim();
   if (!text) return;
-  const key = normalize(text);
-  if (!key) return;
+  const promptKey = normalize(text);
+  if (!promptKey) return;
   const answer = String(question?.answer ?? "").trim();
+  // Performer picture rounds intentionally reuse one prompt; each performer is a distinct clue set.
+  const key = promptKey === 'guess the performer' && answer ? promptKey + '\u0000' + normalize(answer.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) : promptKey;
   const occurrence = { quiz, round };
   if (!byQuestion.has(key)) byQuestion.set(key, { question: text, answer, occurrences: [] });
   const row = byQuestion.get(key);
@@ -27,7 +29,7 @@ const history = {
   schema: 1,
   sourceUpdatedAt: source.updatedAt ?? null,
   distinctQuestions: questions.length,
-  note: "Exact and punctuation-normalised question history. A human/semantic check is still required for rewordings that test the same fact.",
+  note: "Exact and punctuation-normalised question history; Guess the Performer picture questions are distinguished by performer. A human/semantic check is still required for rewordings that test the same fact.",
   questions
 };
 const output = new URL("../data/question-history.json", import.meta.url);
