@@ -17,7 +17,7 @@ for(const q of m.questions)for(const k of ['question','answer']){
 const library=JSON.parse(readFileSync(libraryPath,'utf8'));
 if(!Array.isArray(library.roundLibrary)||!Array.isArray(library.quizzes)||!Array.isArray(library.media))throw Error('Unexpected library format');
 const id='saved-round-'+slug, base='https://chipbutt.github.io/QuizPro/'+root;
-const questions=m.questions.map(q=>({id:'question-'+slug+'-'+String(q.number).padStart(2,'0'),number:q.number,text:'Which actor or performer is represented by this image?',answer:q.performer,alternatives:[],points:1,type:'Picture',options:[],category:'',difficulty:'Medium',image:base+q.question.filename,imageName:q.question.filename,audio:'',audioName:'',answerImage:base+q.answer.filename,answerImageName:q.answer.filename,answerAudio:'',answerAudioName:'',notes:'',timeLimit:60,autoMark:true}));
+const questions=m.questions.map(q=>({id:'question-'+slug+'-'+String(q.number).padStart(2,'0'),number:q.number,text:'Guess the Performer',answer:q.performer,alternatives:[],points:1,type:'Picture',options:[],category:'',difficulty:'Medium',image:base+q.question.filename,imageName:q.question.filename,audio:'',audioName:'',answerImage:base+q.answer.filename,answerImageName:q.answer.filename,answerAudio:'',answerAudioName:'',notes:'',timeLimit:60,autoMark:true}));
 const existing=library.roundLibrary.find(r=>r.id===id||r.title===title);
 if(existing){if(existing.id!==id||existing.title!==title||existing.questions?.length!==10||existing.questions.some((q,i)=>['answer','image','answerImage'].some(k=>q[k]!==questions[i][k])))throw Error('Conflicting existing round; no overwrite');}
 mkdirSync('public/'+root,{recursive:true});

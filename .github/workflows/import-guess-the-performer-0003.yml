@@ -1,0 +1,43 @@
+name: Import approved Guess the Performer 0003
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/picture-rounds/guess-the-performer-0003/**'
+      - 'data/imports/import-guess-the-performer-0003.mjs'
+      - 'data/imports/normalize-guess-the-performer-prompts.mjs'
+      - '.github/workflows/import-guess-the-performer-0003.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: quizpro-import-guess-the-performer-0003
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate and import approved images
+        run: node data/imports/import-guess-the-performer-0003.mjs
+      - name: Standardize wording across all performer rounds
+        run: node data/imports/normalize-guess-the-performer-prompts.mjs
+      - name: Validate question checker
+        run: node --test scripts/check-questions.test.mjs
+      - name: Refresh question history
+        run: node scripts/build-question-history.mjs
+      - name: Commit only additive changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/quiz-library.json data/question-history.json
+          if test -d public/assets/picture-rounds/guess-the-performer-0003; then git add public/assets/picture-rounds/guess-the-performer-0003; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Import approved Guess the Performer 0003'
+          git pull --rebase origin main
+          git push origin HEAD:main
