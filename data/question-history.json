@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceUpdatedAt": "2026-11-28T19:17:19.242Z",
-  "distinctQuestions": 1712,
+  "sourceUpdatedAt": "2026-11-28T19:25:49.200Z",
+  "distinctQuestions": 1722,
   "note": "Exact and punctuation-normalised question history; Guess the Performer picture questions are distinguished by performer. A human/semantic check is still required for rewordings that test the same fact.",
   "questions": [
     {
@@ -533,6 +533,106 @@
         {
           "quiz": "[Saved round]",
           "round": "Guess the Performer"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Jacob Elordi",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Jack Black",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Seth Rogen",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Morgan Freeman",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Rose Byrne",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Jenna Ortega",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Jonah Hill",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Kevin Hart",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Renée Zellweger",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Dakota Fanning",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0003"
         }
       ]
     },
