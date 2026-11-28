@@ -1,0 +1,217 @@
+{
+  "slug": "guess-the-performer-0003",
+  "title": "Guess the Performer – 0003",
+  "category": "Picture",
+  "questions": [
+    {
+      "number": 1,
+      "performer": "Jacob Elordi",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "jacob-elordi-question.webp",
+        "sha256": "afa9d68f9869155f3ae3616fbbbc2305100e5099304ca52408169e81873d9720",
+        "sourceFilename": "Jacob_Elordi_Question.png",
+        "sourceSha256": "1f52be173b121b0a41c40914ebb72e34ad23b7341c0de7a402e061937f8e8e6f",
+        "bytes": 3270398
+      },
+      "answer": {
+        "filename": "jacob-elordi-answer.webp",
+        "sha256": "18ace1a6aa9c77441f6b478f9a755232bddd6029016c75c2a5c9f29154a5e90c",
+        "sourceFilename": "Jacob_Elordi_Answer.png",
+        "sourceSha256": "35cca4bf2d71ddb47dabc6c22c05e7622f85d57cbf25183e95017819d7ba6a57",
+        "bytes": 3200166
+      },
+      "unchangedPixelFraction": 0.890792
+    },
+    {
+      "number": 2,
+      "performer": "Jack Black",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "jack-black-question.webp",
+        "sha256": "2852a047135d8f86b859061084420094f24854fff704ffe6e57c8d94f1c0d0bd",
+        "sourceFilename": "Jack_Black_Question_R3.png",
+        "sourceSha256": "a98acbdfd7228b13a41ff0737f06b335c763d363e7c21bc64c176ab442a505cd",
+        "bytes": 3176408
+      },
+      "answer": {
+        "filename": "jack-black-answer.webp",
+        "sha256": "eb86b5427020924f4221daa528299f749108992844f8ab84a3653dcd4454f332",
+        "sourceFilename": "Jack_Black_Answer_R3.png",
+        "sourceSha256": "21bbec1ed811363304854488a81330c45f69d3639ba6fad3133dc67e6b369f09",
+        "bytes": 3147496
+      },
+      "unchangedPixelFraction": 0.913476
+    },
+    {
+      "number": 3,
+      "performer": "Seth Rogen",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "seth-rogen-question.webp",
+        "sha256": "20daf267807b5b083019138282438ff3d1b82eedf46aa1d2e0764b8375b970b5",
+        "sourceFilename": "Seth_Rogen_Question_R3.png",
+        "sourceSha256": "8a8ffcd49d0a105b6ed9426e7166908a5993ad02fc6b52dbd0b092962adc7b34",
+        "bytes": 2832468
+      },
+      "answer": {
+        "filename": "seth-rogen-answer.webp",
+        "sha256": "b242d8e39802c6980208a70a4864142851f2179c2e83fc8e308f6fa9a5284f70",
+        "sourceFilename": "Seth_Rogen_Answer_R3.png",
+        "sourceSha256": "e9ec870aa58a2498cf489a4e9aa95a0b68150029679230997e89aa2206509766",
+        "bytes": 2807438
+      },
+      "unchangedPixelFraction": 0.910714
+    },
+    {
+      "number": 4,
+      "performer": "Morgan Freeman",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "morgan-freeman-question.webp",
+        "sha256": "55babbee350427d10bc860a2fddeca3713a6b47685aa9bce58b5e66f5059d6f3",
+        "sourceFilename": "Morgan_Freeman_Question_V3.png",
+        "sourceSha256": "86c7d6e618e3ff2a2d28644bb9aa7f21f0702cd8581baaec6ec0f01b001cc4ea",
+        "bytes": 3263134
+      },
+      "answer": {
+        "filename": "morgan-freeman-answer.webp",
+        "sha256": "7781e08fbb7b8b00c9fba48eebde680c5092abbba701b61478ab538320a3d312",
+        "sourceFilename": "Morgan_Freeman_Answer_V3.png",
+        "sourceSha256": "2bd8461a448939595e00b2537663c961e7a8e7792701a8357ff0ed6107e00076",
+        "bytes": 3221736
+      },
+      "unchangedPixelFraction": 0.920217
+    },
+    {
+      "number": 5,
+      "performer": "Rose Byrne",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "rose-byrne-question.webp",
+        "sha256": "1a72fb7779092accb89031aa60a1b2ed4b22f46b4e50402f6ce02ae9470a56cb",
+        "sourceFilename": "rose_byrne_film_festival_fair.png",
+        "sourceSha256": "746f59e99dcfcd3d7ded2b95e85290eb86e2f3f4fff67f597592d9de89811b01",
+        "bytes": 3033820
+      },
+      "answer": {
+        "filename": "rose-byrne-answer.webp",
+        "sha256": "c2409bcc4533ca68e15fc86961cec539a037c914bc80f0e5dacd01557faf7ea3",
+        "sourceFilename": "festival_answer_key_rose_byrne.png",
+        "sourceSha256": "56ec0e9d49b281d4e286398d77fba59e555c57afdc5c88831f3415a91d70dc7a",
+        "bytes": 2971474
+      },
+      "unchangedPixelFraction": 0.003367
+    },
+    {
+      "number": 6,
+      "performer": "Jenna Ortega",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "jenna-ortega-question.webp",
+        "sha256": "548d4dc6fdc780b61d8d1bbda80e89fd52f96560ae0f1f9174c62df1825e252b",
+        "sourceFilename": "generic_faces_on_the_seaside_boardwalk.png",
+        "sourceSha256": "8f5e3f0e379dad92f4fe1f81b587f7439694f8b9339ae34ef40e898270a82605",
+        "bytes": 3059800
+      },
+      "answer": {
+        "filename": "jenna-ortega-answer.webp",
+        "sha256": "4fac730d8cfbb8c1006bcafd58df1e386285425c26c07d9c6d1374a7a3781921",
+        "sourceFilename": "jenna_ortega_boardwalk_reference_map.png",
+        "sourceSha256": "033399bc2f21db9d6ec5a15152e8b6bfe1d3ebffebe6d6fea512cbb62fe903e8",
+        "bytes": 2966756
+      },
+      "unchangedPixelFraction": 0.006879
+    },
+    {
+      "number": 7,
+      "performer": "Jonah Hill",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "jonah-hill-question.webp",
+        "sha256": "98fc3200f3723a0c417e906901d35d1f0c21d00c8d056e08b191e274807c83e7",
+        "sourceFilename": "Jonah_Hill_Question_R3.png",
+        "sourceSha256": "fc5df24d92247d899755c10f7776e379700fbd9b4aca81cd54c4eb34f1f6c3eb",
+        "bytes": 2794516
+      },
+      "answer": {
+        "filename": "jonah-hill-answer.webp",
+        "sha256": "61907d9d63dbbb8493d1bb655998a5a90db13418c6cb2fb1de2e43721c3b15b8",
+        "sourceFilename": "Jonah_Hill_Answer_R3.png",
+        "sourceSha256": "746908ea58efb72174654e41025f3eca7e48c4a3777f6f10f8cb890e5a2297b0",
+        "bytes": 2784392
+      },
+      "unchangedPixelFraction": 0.927344
+    },
+    {
+      "number": 8,
+      "performer": "Kevin Hart",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "kevin-hart-question.webp",
+        "sha256": "2dd6a83aa3238c31024059b188dc1f0128f422498eef3e38e70cf2e07ff62363",
+        "sourceFilename": "Kevin_Hart_Question_V4.png",
+        "sourceSha256": "30e76a90e6088c4555e1eb8a2b1166d0f90ad035e0479ec5ccc8418e841151ca",
+        "bytes": 3104504
+      },
+      "answer": {
+        "filename": "kevin-hart-answer.webp",
+        "sha256": "fb620fe4bc48c76012cbe2306d6c7d3f1de4c4364fb734f9a8d33e867ca44b9a",
+        "sourceFilename": "Kevin_Hart_Answer_V4.png",
+        "sourceSha256": "b51237745bb8e69a34aaedc3c22311871777878608addc0c9b0ed5d67e49b9ab",
+        "bytes": 3111484
+      },
+      "unchangedPixelFraction": 0.93131
+    },
+    {
+      "number": 9,
+      "performer": "Renée Zellweger",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "renee-zellweger-question.webp",
+        "sha256": "a3e78b21e7bd62498830d0bcf979cee33790355c42d89f9567def5946b0a2c5f",
+        "sourceFilename": "Renee_Zellweger_Question_V2.png",
+        "sourceSha256": "8cc08122db4b4f42783903f5526fdb5c4742efda4a04aeea6e9f56766cd7cf20",
+        "bytes": 3173068
+      },
+      "answer": {
+        "filename": "renee-zellweger-answer.webp",
+        "sha256": "98dafd1c95981184b1d57958dfa99043e06157be50be877af71806a76be8f83c",
+        "sourceFilename": "Renee_Zellweger_Answer_V2.png",
+        "sourceSha256": "358d25824dd2aaeea4fe9c43c69ec00ef2231b5228cd91d940936065c520b819",
+        "bytes": 3128834
+      },
+      "unchangedPixelFraction": 0.898072
+    },
+    {
+      "number": 10,
+      "performer": "Dakota Fanning",
+      "width": 1254,
+      "height": 1254,
+      "question": {
+        "filename": "dakota-fanning-question.webp",
+        "sha256": "62fc2859c97aa5c647a3b96136bc51cd55fe779877e22e6baa9201faa80eb77b",
+        "sourceFilename": "Dakota_Fanning_Question_V2.png",
+        "sourceSha256": "49cdcaff8f1913177385ebf97cbed6237a42a5678f859ca096f65b727cd59e86",
+        "bytes": 3054692
+      },
+      "answer": {
+        "filename": "dakota-fanning-answer.webp",
+        "sha256": "770f8610f3a4b7e9e6a0f7113446c50c8faff43420c7cdceb08aeb8daaba8c6d",
+        "sourceFilename": "Dakota_Fanning_Answer_V2.png",
+        "sourceSha256": "83d46d630efea42c240020490d480ad0a2d22c25695c82cdbb8b5501028e87aa",
+        "bytes": 3015544
+      },
+      "unchangedPixelFraction": 0.899692
+    }
+  ]
+}
