@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updatedAt": "2026-11-28T06:14:16.484Z",
+  "updatedAt": "2026-11-28T19:17:19.242Z",
   "quizzes": [
     {
       "id": "quiz-674nu9f",
@@ -42041,7 +42041,7 @@
         {
           "id": "question-guess-the-performer-0001-01",
           "number": 1,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Ryan Gosling",
           "alternatives": [],
           "points": 1,
@@ -42064,7 +42064,7 @@
         {
           "id": "question-guess-the-performer-0001-02",
           "number": 2,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Hugh Grant",
           "alternatives": [],
           "points": 1,
@@ -42087,7 +42087,7 @@
         {
           "id": "question-guess-the-performer-0001-03",
           "number": 3,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Tom Hanks",
           "alternatives": [],
           "points": 1,
@@ -42110,7 +42110,7 @@
         {
           "id": "question-guess-the-performer-0001-04",
           "number": 4,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Emily Blunt",
           "alternatives": [],
           "points": 1,
@@ -42133,7 +42133,7 @@
         {
           "id": "question-guess-the-performer-0001-05",
           "number": 5,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Robin Williams",
           "alternatives": [],
           "points": 1,
@@ -42156,7 +42156,7 @@
         {
           "id": "question-guess-the-performer-0001-06",
           "number": 6,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Sandra Bullock",
           "alternatives": [],
           "points": 1,
@@ -42179,7 +42179,7 @@
         {
           "id": "question-guess-the-performer-0001-07",
           "number": 7,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Nicolas Cage",
           "alternatives": [],
           "points": 1,
@@ -42202,7 +42202,7 @@
         {
           "id": "question-guess-the-performer-0001-08",
           "number": 8,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Arnold Schwarzenegger",
           "alternatives": [],
           "points": 1,
@@ -42225,7 +42225,7 @@
         {
           "id": "question-guess-the-performer-0001-09",
           "number": 9,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Meryl Streep",
           "alternatives": [],
           "points": 1,
@@ -42248,7 +42248,7 @@
         {
           "id": "question-guess-the-performer-0001-10",
           "number": 10,
-          "text": "Which actor or performer is represented by this image?",
+          "text": "Guess the Performer",
           "answer": "Paul Rudd",
           "alternatives": [],
           "points": 1,
@@ -42284,7 +42284,7 @@
         {
           "id": "question-emkkbsn",
           "number": 1,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Eddie Redmayne",
           "alternatives": [],
           "points": 1,
@@ -42307,7 +42307,7 @@
         {
           "id": "question-3lfeus1",
           "number": 2,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Jennifer Lawrence",
           "alternatives": [],
           "points": 1,
@@ -42330,7 +42330,7 @@
         {
           "id": "question-mdsui8p",
           "number": 3,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Zendaya",
           "alternatives": [],
           "points": 1,
@@ -42353,7 +42353,7 @@
         {
           "id": "question-otj6lug",
           "number": 4,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Judi Dench",
           "alternatives": [],
           "points": 1,
@@ -42376,7 +42376,7 @@
         {
           "id": "question-c33gycy",
           "number": 5,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Zac Efron",
           "alternatives": [],
           "points": 1,
@@ -42399,7 +42399,7 @@
         {
           "id": "question-77a17u4",
           "number": 6,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Jake Gyllenhaal",
           "alternatives": [],
           "points": 1,
@@ -42422,7 +42422,7 @@
         {
           "id": "question-wpwgl2m",
           "number": 7,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Scarlett Johansson",
           "alternatives": [],
           "points": 1,
@@ -42445,7 +42445,7 @@
         {
           "id": "question-lfy1ckv",
           "number": 8,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Emilia Clarke",
           "alternatives": [],
           "points": 1,
@@ -42468,7 +42468,7 @@
         {
           "id": "question-miqk0u1",
           "number": 9,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Matt Damon",
           "alternatives": [],
           "points": 1,
@@ -42491,7 +42491,7 @@
         {
           "id": "question-etlycu5",
           "number": 10,
-          "text": "Name the performer",
+          "text": "Guess the Performer",
           "answer": "Mckenna Grace",
           "alternatives": [],
           "points": 1,

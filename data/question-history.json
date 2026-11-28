@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceUpdatedAt": "2026-11-28T06:14:16.484Z",
-  "distinctQuestions": 1694,
+  "sourceUpdatedAt": "2026-11-28T19:17:19.242Z",
+  "distinctQuestions": 1693,
   "note": "Exact and punctuation-normalised question history. A human/semantic check is still required for rewordings that test the same fact.",
   "questions": [
     {
@@ -333,6 +333,20 @@
         {
           "quiz": "13. January 2026",
           "round": "Music"
+        }
+      ]
+    },
+    {
+      "question": "Guess the Performer",
+      "answer": "Ryan Gosling",
+      "occurrences": [
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer – 0001"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Guess the Performer"
         }
       ]
     },
@@ -3433,16 +3447,6 @@
         {
           "quiz": "09. September 2025",
           "round": "Geography"
-        }
-      ]
-    },
-    {
-      "question": "Name the performer",
-      "answer": "Eddie Redmayne",
-      "occurrences": [
-        {
-          "quiz": "[Saved round]",
-          "round": "Guess the Performer"
         }
       ]
     },
@@ -10817,16 +10821,6 @@
         {
           "quiz": "05. May Quiz",
           "round": "Music"
-        }
-      ]
-    },
-    {
-      "question": "Which actor or performer is represented by this image?",
-      "answer": "Ryan Gosling",
-      "occurrences": [
-        {
-          "quiz": "[Saved round]",
-          "round": "Guess the Performer – 0001"
         }
       ]
     },
