@@ -2,7 +2,7 @@
   "schema": 1,
   "sourceUpdatedAt": "2026-11-28T19:25:49.200Z",
   "distinctQuestions": 1722,
-  "note": "Exact and punctuation-normalised question history; Guess the Performer picture questions are distinguished by performer. A human/semantic check is still required for rewordings that test the same fact.",
+  "note": "Exact and punctuation-normalised question history; Guess the Performer and Christmas Around the World picture questions are distinguished by their answers. A human/semantic check is still required for rewordings that test the same fact.",
   "questions": [
     {
       "question": "A filbert is another name for which nut?",
