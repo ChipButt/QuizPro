@@ -1,0 +1,502 @@
+[
+  {
+    "question": 1,
+    "country": "Japan",
+    "image": "01-question.png",
+    "labels": [
+      "Fried chicken for Christmas",
+      "Strawberry and cream cake",
+      "Festive winter light displays",
+      "Festive charity fun run"
+    ],
+    "sha256": "d889a2ba3f6f796d3597b6cc14a27d51dc0b22a3d09dcbe2a81f183c7a8c4f09",
+    "photo_credits": [
+      {
+        "title": "File:Christmas in Japan- KFC.jpg",
+        "author": "Syced",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Christmas_in_Japan-_KFC.jpg",
+        "sha256": "b8bc5917e13343d396dd26adef69dffd197c47f01c74326614a2943dbb746ea6"
+      },
+      {
+        "title": "File:Japanese Christmas Cake 2009.jpg",
+        "author": "Sarah-Rose",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Japanese_Christmas_Cake_2009.jpg",
+        "sha256": "8d46418fa860837c513fde6db3fdef89127d54a7518f8defcc9f9a054fdbd96d"
+      },
+      {
+        "title": "File:Christmas illumination of Caretta Shiodome photographed in Dec 2010a.jpg",
+        "author": "掬茶",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Christmas_illumination_of_Caretta_Shiodome_photographed_in_Dec_2010a.jpg",
+        "sha256": "5bc8d0152538d123a34d481fa91d0db81fae5848cc0da603b344ddcfd42505b6"
+      },
+      {
+        "title": "File:Osaka great santa run 2015.jpg",
+        "author": "苗木 惇",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Osaka_great_santa_run_2015.jpg",
+        "sha256": "bbfbbca2182e2c5f75847956dc4c0923eabb35e1fdc12fc74d2d4bbf27e70494"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "01-answer.png",
+    "answer_sha256": "fdcf73fb9b17188ac2f13cd1ffb2171b7e13b5055693e8f8cd411b85d8ab25e7",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  },
+  {
+    "question": 2,
+    "country": "Australia",
+    "image": "02-question.png",
+    "labels": [
+      "Snowman made from sand",
+      "Meringue topped with fruit",
+      "Seafood for Christmas lunch",
+      "Outdoor Christmas carols"
+    ],
+    "sha256": "816d9d9968d97232cae5de47deeca6c2da74b8efad07c7e2cdcbb73c9c2bc915",
+    "photo_credits": [
+      {
+        "title": "File:A Christmas sandman.jpg",
+        "author": "mark goble",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:A_Christmas_sandman.jpg",
+        "sha256": "293bb5a6a8217c4224a1e8d84708b1060c268c3c5cbf6e599723211db777483a"
+      },
+      {
+        "title": "File:Australian Pavlova Christmas Desserts.jpg",
+        "author": "Yabby",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Australian_Pavlova_Christmas_Desserts.jpg",
+        "sha256": "65d527809b555e252b9de550e044058c5950441c5a3526794c84f6d9ec94ca60"
+      },
+      {
+        "title": "File:Prawn Cocktail.jpg",
+        "author": "Kgbo",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Prawn_Cocktail.jpg",
+        "sha256": "373029d59e686026b9781970cca48898cdb75f316c9078c7cbfb4e65e3ac4dfc"
+      },
+      {
+        "title": "File:View from the rear of the 2024 Manningham Carols by Candlelight in Ruffey Lake Park in Doncaster, Melbourne.jpg",
+        "author": "Philip Mallis",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:View_from_the_rear_of_the_2024_Manningham_Carols_by_Candlelight_in_Ruffey_Lake_Park_in_Doncaster,_Melbourne.jpg",
+        "sha256": "9672f6ebb56959818b4ed846fad38035282574e595de570748fb0723463ae88f"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "02-answer.png",
+    "answer_sha256": "25b8a92daaa02153c9d47cdf8b6ae1361a47b4a0931bd4c9619da22fa1115c4a",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  },
+  {
+    "question": 3,
+    "country": "Sweden",
+    "image": "03-question.png",
+    "labels": [
+      "Giant straw goat",
+      "White-robed candle procession",
+      "Saffron and raisin buns",
+      "Traditional Christmas buffet"
+    ],
+    "sha256": "058dacf06420e5d11610cea76d17f53a637dd8a6117007df94c37b216f75b1c9",
+    "photo_credits": [
+      {
+        "title": "File:Christmas-Goat.JPG",
+        "author": "Baltica  at  English Wikipedia",
+        "license": "Public domain",
+        "license_url": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Christmas-Goat.JPG",
+        "sha256": "f5e3c29ddbe94401c20c4f5d636d7161ffe5c1d948058e0e5fc16c44bf24e913"
+      },
+      {
+        "title": "File:Lucia in Vaxholm's church.jpg",
+        "author": "Bengt Nyman",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lucia_in_Vaxholm%27s_church.jpg",
+        "sha256": "75b217108ed375a9a7a72990afbc21f701da1066d2a09da03b6ca48a73f3dcd7"
+      },
+      {
+        "title": "File:Saffron bun 20051213 001.jpg",
+        "author": "Jonas Bergsten",
+        "license": "Public domain",
+        "license_url": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Saffron_bun_20051213_001.jpg",
+        "sha256": "0ab6fcef8d36cd63c9b78b1b7ea55e5425aa32ea0583fbbefaecd814ca3f78b1"
+      },
+      {
+        "title": "File:Julbord.jpg",
+        "author": "No machine-readable author provided.  Andejons  assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Julbord.jpg",
+        "sha256": "a067f9a4a15408d615e569ea1e44a3953a17f20ef3142193c4a55d3a3544e4de"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "03-answer.png",
+    "answer_sha256": "9f203a9e6fff3974685fd2527032696ff82561315801016cfa6783d8ac85e52d",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  },
+  {
+    "question": 4,
+    "country": "Mexico",
+    "image": "04-question.png",
+    "labels": [
+      "Breaking a star-shaped decoration",
+      "Steamed corn dough parcels",
+      "Red flowers at festive gatherings",
+      "Hot festive fruit punch"
+    ],
+    "sha256": "60e9b958d834d7912b7c3ee89336c609912d86643cb9d2d34abc91b471d255b5",
+    "photo_credits": [
+      {
+        "title": "File:Mexican traditional piñata during a posada.jpg",
+        "author": "Paricutina",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mexican_traditional_pi%C3%B1ata_during_a_posada.jpg",
+        "sha256": "143729b68b871cd625e46cc2bdb23be7e98401b33ad51d7ebce1b72f874d18b9"
+      },
+      {
+        "title": "File:Tamales mexicanos navidad2004.jpg",
+        "author": "",
+        "license": "Public domain",
+        "license_url": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Tamales_mexicanos_navidad2004.jpg",
+        "sha256": "9edd739debd0d27d51ff16a0d9224a8144c25ac9bccd13d0ae55396dfbb081fa"
+      },
+      {
+        "title": "File:Posada mexicana.jpg",
+        "author": "Karycalde",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Posada_mexicana.jpg",
+        "sha256": "d3505828152aa93d85204a6bb93e9527ff814ee773c80490438b2a39eb213534"
+      },
+      {
+        "title": "File:Ponche de frutas navideño - 1.jpg",
+        "author": "ProtoplasmaKid",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ponche_de_frutas_navide%C3%B1o_-_1.jpg",
+        "sha256": "82eeb6db724a7caa0767fa5456a2d44af07a1d16d354fd88900c022601d47929"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "04-answer.png",
+    "answer_sha256": "e55e736a4ac9a7e224fdbc0f8355aae6f1340e42a3c46217b8ed8d28aa211dfe",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  },
+  {
+    "question": 5,
+    "country": "Germany",
+    "image": "05-question.png",
+    "labels": [
+      "Sugar-dusted fruit bread",
+      "Wooden candle arch",
+      "Festive wreath with candles",
+      "Candle-powered wooden carousel"
+    ],
+    "sha256": "d711ae0d6ad2e3b0af49c550a4a5099a9ca0f20816eb09ffc887fc3acba7fd0a",
+    "photo_credits": [
+      {
+        "title": "File:Sliced stollen on a plate.jpg",
+        "author": "stu_spivack",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sliced_stollen_on_a_plate.jpg",
+        "sha256": "e981af188af99570a5187ea8b06c7c8d2e2d957277728394a891d5d94b34c682"
+      },
+      {
+        "title": "File:Seiffen Volkskunst (08) 2006-11-30.jpg",
+        "author": "Norbert Kaiser",
+        "license": "CC BY-SA 2.5",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:Seiffen_Volkskunst_(08)_2006-11-30.jpg",
+        "sha256": "07ae4ece5914c2f1b5d9463db9db79f282f1d6880cdc97a1ca708f7ad9f1cdcf"
+      },
+      {
+        "title": "File:Advent-wreath-80114.jpg",
+        "author": "Hans",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Advent-wreath-80114.jpg",
+        "sha256": "30de83a71946b3c63cff1b29fc34590b003cd114874e80d5c17258ed5b8e6c7b"
+      },
+      {
+        "title": "File:Weihnachtspyramide.JPG",
+        "author": "",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Weihnachtspyramide.JPG",
+        "sha256": "896eca83be8f8bf504ffa98f3d19c0ca3af263e0c00ac4e16bb5c98fd42f9f0d"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "05-answer.png",
+    "answer_sha256": "a6d9ed418d76fe02bdcd18ccc343f165a7261157dcfafb74e1085e5903f6a04b",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  },
+  {
+    "question": 6,
+    "country": "Italy",
+    "image": "06-question.png",
+    "labels": [
+      "Gift-bringing witch figures",
+      "Star-shaped sweet bread",
+      "Miniature manger scene",
+      "Festive number-drawing game"
+    ],
+    "sha256": "fc6d2c6efb5849b5ef629361cdcf180a43f5deebbbb3ffbc032c46ef7295dfc1",
+    "photo_credits": [
+      {
+        "title": "File:Befane.jpg",
+        "author": "No machine-readable author provided.  Square87~commonswiki  assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Befane.jpg",
+        "sha256": "872013cadd66ef615166efd64bdda324c45ef639fb682615fc42850a560725ce"
+      },
+      {
+        "title": "File:Classic italian pandoro (45983202242).jpg",
+        "author": "N i c o l a  from Fiumicino (Rome), Italy",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Classic_italian_pandoro_(45983202242).jpg",
+        "sha256": "146cfc62976028679121d968b8bc81271d633457b5a949c8943ca84ecac86364"
+      },
+      {
+        "title": "File:Presepe Napoletano.jpg",
+        "author": "Tetuns",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Presepe_Napoletano.jpg",
+        "sha256": "b42479fa715b4e6ddac86cb6453f8d1ecc14344acf60979417a1d5b22b23a021"
+      },
+      {
+        "title": "File:Tombola.jpg",
+        "author": "No machine-readable author provided.  Square87~commonswiki  assumed (based on copyright claims).",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Tombola.jpg",
+        "sha256": "68c0a4f13f781ea2fe2f9ff6cae5422ca98f38f7039acc735fba2e6bc971691c"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "06-answer.png",
+    "answer_sha256": "7eabca32ab875a119cf2198d15451a82039b6507c6c351dfab5cc4fb3e0443de",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  },
+  {
+    "question": 7,
+    "country": "Finland",
+    "image": "07-question.png",
+    "labels": [
+      "Christmas Eve sauna",
+      "Candles for departed loved ones",
+      "Star-shaped jam pastries",
+      "Festive rice porridge"
+    ],
+    "sha256": "fc8ac3a1c6a37822af204d5781323f37de64c2e02034ed572120aa9772a1b843",
+    "photo_credits": [
+      {
+        "title": "File:Tamminiemi sauna interior.jpg",
+        "author": "Ypsilon from Finland",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Tamminiemi_sauna_interior.jpg",
+        "sha256": "4cff1e0c2abf1f0c3f636a76082a0468bae94a79e51397184c88964df445f467"
+      },
+      {
+        "title": "File:Oulu Cemetery 20131224.JPG",
+        "author": "Estormiz",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Oulu_Cemetery_20131224.JPG",
+        "sha256": "616533100aa1c5a3e1d1452f7f4b21713d478e61f703b8bf08b47e39dc3a297c"
+      },
+      {
+        "title": "File:Joulutorttuja.jpg",
+        "author": "Mysid",
+        "license": "Public domain",
+        "license_url": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Joulutorttuja.jpg",
+        "sha256": "baef6236d799c219b3fe38537be47a6c1d30c6e312204b7bbc417ef2c009e215"
+      },
+      {
+        "title": "File:Riisipuuro.jpg",
+        "author": "Tiia Monto",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Riisipuuro.jpg",
+        "sha256": "325a7486549db82392bc9f676398300d851d3d497a424c3d201282623c0966ae"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "07-answer.png",
+    "answer_sha256": "17a92d9169389d3cf8f20b5878a25c36375ca3903563dbdfe9660259b3cb719d",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  },
+  {
+    "question": 8,
+    "country": "Spain",
+    "image": "08-question.png",
+    "labels": [
+      "Gift-giving wooden log",
+      "Gift-bringing royal figures",
+      "Candied-fruit ring cake",
+      "Almond and honey sweets"
+    ],
+    "sha256": "a957ceef4f2fe43fadc9509548de949d87b6775a6d22db682b56d1a9a397bfde",
+    "photo_credits": [
+      {
+        "title": "File:Tió de Nadal Granollers 2024.jpg",
+        "author": "ElleAnónime",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Ti%C3%B3_de_Nadal_Granollers_2024.jpg",
+        "sha256": "5259d448668cddb183bde40d05a30585bf8a814c76b37d225198d2fdcbe3df4e"
+      },
+      {
+        "title": "File:Cabalgata de los Reyes Magos.jpg",
+        "author": "Hontañon3",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cabalgata_de_los_Reyes_Magos.jpg",
+        "sha256": "570fa22f750f2bafc24d39672c4622e2fa4888a85778caef015b4001ead1b308"
+      },
+      {
+        "title": "File:Roscón de Reyes 2024, en algún lugar de España.jpg",
+        "author": "Zarateman",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Rosc%C3%B3n_de_Reyes_2024,_en_alg%C3%BAn_lugar_de_Espa%C3%B1a.jpg",
+        "sha256": "730c0622737befa138a8828a72265726e8155487b9272bf4682faf6d1e27a0d1"
+      },
+      {
+        "title": "File:Turrons.jpg",
+        "author": "Aidafuste",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Turrons.jpg",
+        "sha256": "5e63b2c79457b22e241c7528d90a6944aff9ec02a90a71875faa0cd1f5bebdc4"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "08-answer.png",
+    "answer_sha256": "47b7731af06db5518191ad26fdd7ebb581e23825f24afb38d1feb65de7f5f987",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  },
+  {
+    "question": 9,
+    "country": "Iceland",
+    "image": "09-question.png",
+    "labels": [
+      "Costumes of festive visitors",
+      "Giant illuminated folklore cat",
+      "Festive smoked lamb",
+      "Thin patterned fried bread"
+    ],
+    "sha256": "413a3ada8c3c8b64c5f7e530d68d938191edf91e0aaabf76d1d4bd3fdf39db25",
+    "photo_credits": [
+      {
+        "title": "File:Yule lads in Akureyri.jpg",
+        "author": "Lusinemarg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Yule_lads_in_Akureyri.jpg",
+        "sha256": "d7c384d9125df65964fa18e5217edc2b96211290581fa04c002f165c0c94f14d"
+      },
+      {
+        "title": "File:Gato de Yule em Reykjavík (cropped).jpg",
+        "author": "Christine Rondeau",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gato_de_Yule_em_Reykjav%C3%ADk_(cropped).jpg",
+        "sha256": "a19ca851d01359922e1cd01b00f0985f82011211fe85f68505db9c22ef71188c"
+      },
+      {
+        "title": "File:Hangikjöt.jpg",
+        "author": "Martin Sønderlev Christensen",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hangikj%C3%B6t.jpg",
+        "sha256": "ccab73be9c969a5a6427f1301110381fa63080b6b3cbe817db8e8a870378cebb"
+      },
+      {
+        "title": "File:Various laufabrauð designs.jpg",
+        "author": "Surya Mjöll",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Various_laufabrau%C3%B0_designs.jpg",
+        "sha256": "ca8975bd9768314e9078c28878ee8d78c880cff9f8447f1f14151571a984ae03"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "09-answer.png",
+    "answer_sha256": "0ec3ae912ca8988584485ee8ab307faba9fb8032c196cdc2f33361209a9c220d",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  },
+  {
+    "question": 10,
+    "country": "Philippines",
+    "image": "10-question.png",
+    "labels": [
+      "Glowing star-shaped lanterns",
+      "Pre-Christmas dawn services",
+      "Baked rice cakes in leaves",
+      "Purple steamed rice cakes"
+    ],
+    "sha256": "ddcce5b68173e9e4761280d3cea2a88a804ab48c002fe2bd8930b6337bd15fe5",
+    "photo_credits": [
+      {
+        "title": "File:Electric Parol.png",
+        "author": "bingbing",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Electric_Parol.png",
+        "sha256": "1ceeb5b8680adfa75f8e4205affd2bd1b68e51ec51d7eaa766abfefa15a4daa4"
+      },
+      {
+        "title": "File:Simbang Gabi Baclaran Church Dec 16 2018.jpg",
+        "author": "Avito C. Dalan for the Philippine News Agency",
+        "license": "Public domain",
+        "license_url": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Simbang_Gabi_Baclaran_Church_Dec_16_2018.jpg",
+        "sha256": "d20f241bf03eed4cf5f97a616371594651ed61c254a043c918bdb4e9ee5b2497"
+      },
+      {
+        "title": "File:Bibingka (Philippines).jpg",
+        "author": "Obsidian Soul",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Bibingka_(Philippines).jpg",
+        "sha256": "e24a83220db171d86ca1e8361fb639c295a2992367f9897f26f2eacd0a7b4a8c"
+      },
+      {
+        "title": "File:1048Bibingka Puto bumbong making Philippines 30.jpg",
+        "author": "Judgefloro",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:1048Bibingka_Puto_bumbong_making_Philippines_30.jpg",
+        "sha256": "27edb6c74061cb5e13c844647d248f184fa9f059e92509ae4a688897052cd38e"
+      }
+    ],
+    "changes": "Cropped and combined with three other photos; English clue label added; montage based on approved V2 review.",
+    "answer_image": "10-answer.png",
+    "answer_sha256": "fbf005f9582f4f658e679fc50a07ee1efe1efd0e87be5802325f952880cf7101",
+    "answer_changes": "Country name banner overlaid on exact approved question image; all pixels outside banner unchanged."
+  }
+]
