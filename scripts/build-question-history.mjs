@@ -9,7 +9,7 @@ function add(question, quiz, round) {
   if (!promptKey) return;
   const answer = String(question?.answer ?? "").trim();
   // Performer picture rounds intentionally reuse one prompt; each performer is a distinct clue set.
-  const key = promptKey === 'guess the performer' && answer ? promptKey + '\u0000' + normalize(answer.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) : promptKey;
+  const key = ['guess the performer','which country is represented by these christmas traditions'].includes(promptKey) && answer ? promptKey + '\u0000' + normalize(answer.normalize('NFD').replace(/[\u0300-\u036f]/g, '')) : promptKey;
   const occurrence = { quiz, round };
   if (!byQuestion.has(key)) byQuestion.set(key, { question: text, answer, occurrences: [] });
   const row = byQuestion.get(key);
@@ -29,7 +29,7 @@ const history = {
   schema: 1,
   sourceUpdatedAt: source.updatedAt ?? null,
   distinctQuestions: questions.length,
-  note: "Exact and punctuation-normalised question history; Guess the Performer picture questions are distinguished by performer. A human/semantic check is still required for rewordings that test the same fact.",
+  note: "Exact and punctuation-normalised question history; Guess the Performer and Christmas Around the World picture questions are distinguished by their answers. A human/semantic check is still required for rewordings that test the same fact.",
   questions
 };
 const output = new URL("../data/question-history.json", import.meta.url);
