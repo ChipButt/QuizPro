@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "sourceUpdatedAt": "2026-11-29T02:50:13.559Z",
-  "distinctQuestions": 1732,
+  "sourceUpdatedAt": "2026-12-15T04:20:29.882Z",
+  "distinctQuestions": 1803,
   "note": "Exact and punctuation-normalised question history; Guess the Performer and Christmas Around the World picture questions are distinguished by their answers. A human/semantic check is still required for rewordings that test the same fact.",
   "questions": [
     {
@@ -35,6 +35,16 @@
       ]
     },
     {
+      "question": "According to Guinness World Records, how long, in metres, was the world's longest Christmas cracker, made in Buckinghamshire in 2001?",
+      "answer": "63.1 metres",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Tie Breaker"
+        }
+      ]
+    },
+    {
       "question": "According to Hindu mythology, what is the name of the monkey god who helps Rama?",
       "answer": "Hanuman",
       "occurrences": [
@@ -55,6 +65,48 @@
         {
           "quiz": "[Saved round]",
           "round": "General Knowledge: Halloween Special"
+        }
+      ]
+    },
+    {
+      "question": "According to the Gospel of Luke, from which town did Mary and Joseph travel to Bethlehem?",
+      "answer": "Nazareth",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
+        }
+      ]
+    },
+    {
+      "question": "According to the Gospel of Luke, which angel told Mary that she would give birth to Jesus?",
+      "answer": "Gabriel",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
+        }
+      ]
+    },
+    {
+      "question": "According to the Highway Code, stopping distances on icy roads can be how many times greater than on dry roads?",
+      "answer": "Ten",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
         }
       ]
     },
@@ -697,12 +749,40 @@
       ]
     },
     {
+      "question": "How many cards is each player dealt at the beginning of a standard game of UNO?",
+      "answer": "Seven",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
+        }
+      ]
+    },
+    {
       "question": "How many colours were on the original 1978 rainbow Pride flag?",
       "answer": "Eight",
       "occurrences": [
         {
           "quiz": "18.  June 2026",
           "round": "Pride1. Q: Pride Month is usually celebrated in June to mark the anniversary of which 1969 uprising in New York? A: The Stonewall Uprising / Stonewall riots"
+        }
+      ]
+    },
+    {
+      "question": "How many discs can fit inside a standard Connect 4 grid?",
+      "answer": "42",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
         }
       ]
     },
@@ -967,6 +1047,20 @@
       ]
     },
     {
+      "question": "In Alpine folklore, what horned creature accompanies St Nicholas and punishes naughty children?",
+      "answer": "Krampus",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
+        }
+      ]
+    },
+    {
       "question": "In ancient Egyptian religion, which god of embalming and the afterlife was depicted with the head of a jackal?",
       "answer": "Anubis",
       "occurrences": [
@@ -1171,6 +1265,20 @@
       ]
     },
     {
+      "question": "In classic Trivial Pursuit, which category is represented by the pink wedge?",
+      "answer": "Entertainment",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
+        }
+      ]
+    },
+    {
       "question": "In Cockney rhyming slang, “rosie lee” refers to what?",
       "answer": "Tea",
       "occurrences": [
@@ -1281,6 +1389,20 @@
         {
           "quiz": "02. February 2025",
           "round": "Mythology"
+        }
+      ]
+    },
+    {
+      "question": "In engine oil grades such as 5W-30 and 10W-40, what does the letter W stand for?",
+      "answer": "Winter",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
         }
       ]
     },
@@ -1783,6 +1905,20 @@
         {
           "quiz": "12. December 2025",
           "round": "Film & TV"
+        }
+      ]
+    },
+    {
+      "question": "In Love Actually, whose CD does Emma Thompson's character receive from her husband for Christmas?",
+      "answer": "Joni Mitchell",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
         }
       ]
     },
@@ -2409,6 +2545,20 @@
       ]
     },
     {
+      "question": "In the 2003 film Elf, which department store does Buddy work in?",
+      "answer": "Gimbels",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
+        }
+      ]
+    },
+    {
       "question": "In the 2003 film School of Rock, who plays the character Dewey Finn?",
       "answer": "Jack Black",
       "occurrences": [
@@ -2521,6 +2671,20 @@
         {
           "quiz": "12. December 2025",
           "round": "Tie Breaker"
+        }
+      ]
+    },
+    {
+      "question": "In the Christmas episode of Friends, what animal does Ross dress up as to teach his son about Hanukkah?",
+      "answer": "Armadillo",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
         }
       ]
     },
@@ -2785,6 +2949,20 @@
       ]
     },
     {
+      "question": "In the original Home Alone, which European city are Kevin's family travelling to for Christmas?",
+      "answer": "Paris",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
+        }
+      ]
+    },
+    {
       "question": "In The Rocky Horror Picture Show (1975), what type of meat do the dinner guests unknowingly eat at Dr. Frank-N-Furter’s table?",
       "answer": "Human (Eddie the delivery boy)",
       "occurrences": [
@@ -2831,6 +3009,20 @@
         {
           "quiz": "10. October 2025_",
           "round": "Car-nage at the Quiz (Automotive knowledge)"
+        }
+      ]
+    },
+    {
+      "question": "In the traditional board game Cluedo, which character is represented by the yellow playing piece?",
+      "answer": "Colonel Mustard",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
         }
       ]
     },
@@ -3307,6 +3499,20 @@
       ]
     },
     {
+      "question": "In which classic arcade game are the four enemies named Blinky, Pinky, Inky and Clyde?",
+      "answer": "Pac-Man",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
+        }
+      ]
+    },
+    {
       "question": "In which country did cheddar cheese originate?",
       "answer": "England",
       "occurrences": [
@@ -3387,12 +3593,40 @@
       ]
     },
     {
+      "question": "In which country was the Rubik's Cube invented?",
+      "answer": "Hungary",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
+        }
+      ]
+    },
+    {
       "question": "In which country would you find the historic region of Transylvania?",
       "answer": "Romania",
       "occurrences": [
         {
           "quiz": "02. February 2025",
           "round": "General Knowledge"
+        }
+      ]
+    },
+    {
+      "question": "In which English city did Terry's Chocolate Orange originate?",
+      "answer": "York",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
         }
       ]
     },
@@ -3441,6 +3675,48 @@
         {
           "quiz": "11. November 2025",
           "round": "Film & TV"
+        }
+      ]
+    },
+    {
+      "question": "In which language was the Christmas carol Silent Night originally written?",
+      "answer": "German",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
+        }
+      ]
+    },
+    {
+      "question": "In which ocean is the Australian territory of Christmas Island located?",
+      "answer": "Indian Ocean",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
+        }
+      ]
+    },
+    {
+      "question": "In which region of Finland is Santa Claus's official hometown located?",
+      "answer": "Lapland",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
         }
       ]
     },
@@ -3543,12 +3819,40 @@
       ]
     },
     {
+      "question": "In which year did Queen Elizabeth II deliver her first televised Christmas message?",
+      "answer": "1957",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
+        }
+      ]
+    },
+    {
       "question": "In which year did the Euro currency begin circulating as physical notes and coins?",
       "answer": "2002",
       "occurrences": [
         {
           "quiz": "13. January 2026",
           "round": "General Knowledge"
+        }
+      ]
+    },
+    {
+      "question": "In which year did the famous Coca-Cola Christmas trucks first appear in television adverts?",
+      "answer": "1995",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
         }
       ]
     },
@@ -4209,6 +4513,20 @@
       ]
     },
     {
+      "question": "The name LEGO comes from two words meaning \"play well\" in which language?",
+      "answer": "Danish",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
+        }
+      ]
+    },
+    {
       "question": "The name of which car manufacturer is formed from words meaning “three” and “diamond”?",
       "answer": "Mitsubishi",
       "occurrences": [
@@ -4293,6 +4611,20 @@
         {
           "quiz": "[Saved round]",
           "round": "Nature's Nightmares!"
+        }
+      ]
+    },
+    {
+      "question": "The traditional Boxing Day races at Mallory Park are named after which festive dessert?",
+      "answer": "Plum pudding",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
         }
       ]
     },
@@ -6171,6 +6503,20 @@
       ]
     },
     {
+      "question": "What is the English name for the French Christmas dessert Bûche de Noël?",
+      "answer": "Yule log",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
+        }
+      ]
+    },
+    {
       "question": "What is the fastest bird in the world?",
       "answer": "Peregrine Falcon",
       "occurrences": [
@@ -7053,6 +7399,20 @@
       ]
     },
     {
+      "question": "What is the name of the animal fat traditionally used in Christmas pudding, obtained from around the kidneys of cattle or sheep?",
+      "answer": "Suet",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
+        }
+      ]
+    },
+    {
       "question": "What is the name of the annual long-distance cross-country ski race held in Sweden?",
       "answer": "Vasaloppet",
       "occurrences": [
@@ -7367,6 +7727,20 @@
         {
           "quiz": "18.  June 2026",
           "round": "Food & Drink"
+        }
+      ]
+    },
+    {
+      "question": "What is the name of the Grinch's pet dog?",
+      "answer": "Max",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
         }
       ]
     },
@@ -7907,6 +8281,20 @@
       ]
     },
     {
+      "question": "What is the name of the traditional German Christmas fruit bread often dusted with icing sugar?",
+      "answer": "Stollen",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
+        }
+      ]
+    },
+    {
       "question": "What is the name of the traditional Korean dish made from fermented vegetables?",
       "answer": "Kimchi",
       "occurrences": [
@@ -8053,6 +8441,20 @@
         {
           "quiz": "11. November 2025",
           "round": "People & Culture"
+        }
+      ]
+    },
+    {
+      "question": "What is the nickname of Bob Cratchit's youngest son in A Christmas Carol?",
+      "answer": "Tiny Tim",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
         }
       ]
     },
@@ -8963,6 +9365,20 @@
       ]
     },
     {
+      "question": "What is the title of the song played during the flying sequence in the 1982 animated film The Snowman?",
+      "answer": "Walking in the Air",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
+        }
+      ]
+    },
+    {
       "question": "What is the top category in MotoGP racing?",
       "answer": "MotoGP class (1000cc bikes)",
       "occurrences": [
@@ -9333,6 +9749,20 @@
         {
           "quiz": "TPC - Pub Quiz - July 2026",
           "round": "Food & Drink"
+        }
+      ]
+    },
+    {
+      "question": "What name is given to the Scottish celebration of New Year's Eve?",
+      "answer": "Hogmanay",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
         }
       ]
     },
@@ -9939,6 +10369,20 @@
         {
           "quiz": "08. August Quiz",
           "round": "Pop Culture & Trends – Modern Life Madness"
+        }
+      ]
+    },
+    {
+      "question": "What traditional British dish is made by frying leftover potatoes and cabbage, often on Boxing Day?",
+      "answer": "Bubble and squeak",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
         }
       ]
     },
@@ -11229,6 +11673,20 @@
       ]
     },
     {
+      "question": "Which actor plays Scott Calvin in the 1994 film The Santa Clause?",
+      "answer": "Tim Allen",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
+        }
+      ]
+    },
+    {
       "question": "Which actor plays Tommy Shelby in Peaky Blinders?",
       "answer": "Cillian Murphy",
       "occurrences": [
@@ -11305,6 +11763,20 @@
         {
           "quiz": "12. December 2025",
           "round": "Film & TV"
+        }
+      ]
+    },
+    {
+      "question": "Which actress played Donna Noble in the 2006 Doctor Who Christmas special, The Runaway Bride?",
+      "answer": "Catherine Tate",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
         }
       ]
     },
@@ -11427,6 +11899,20 @@
       ]
     },
     {
+      "question": "Which alcoholic drink is mixed with lemonade to make a traditional Snowball cocktail?",
+      "answer": "Advocaat",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
+        }
+      ]
+    },
+    {
       "question": "Which American automaker built the EV1, an early electric car discontinued in the early 2000s?",
       "answer": "General Motors (GM)",
       "occurrences": [
@@ -11475,6 +11961,20 @@
       ]
     },
     {
+      "question": "Which American-Canadian military organisation famously tracks Santa's journey on Christmas Eve?",
+      "answer": "NORAD",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
+        }
+      ]
+    },
+    {
       "question": "Which American car manufacturer developed the Banshee concept sports car in 1964, although it never entered production?",
       "answer": "Pontiac",
       "occurrences": [
@@ -11485,6 +11985,20 @@
         {
           "quiz": "[Saved round]",
           "round": "Car-nage on the Road!"
+        }
+      ]
+    },
+    {
+      "question": "Which American car manufacturer, known for its bowtie-shaped badge, was named after a Swiss racing driver born on Christmas Day in 1878?",
+      "answer": "Chevrolet",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
         }
       ]
     },
@@ -11517,12 +12031,40 @@
       ]
     },
     {
+      "question": "Which American city has held its famous Rockefeller Center Christmas tree lighting ceremony since 1933?",
+      "answer": "New York",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
+        }
+      ]
+    },
+    {
       "question": "Which American manufacturer introduced the “Scout” model as a smaller sibling to the “Chief”?",
       "answer": "Indian Motorcycle",
       "occurrences": [
         {
           "quiz": "05. May Quiz",
           "round": "Motorbikes"
+        }
+      ]
+    },
+    {
+      "question": "Which American president inspired the name of the teddy bear?",
+      "answer": "Theodore Roosevelt",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
         }
       ]
     },
@@ -11843,6 +12385,20 @@
         {
           "quiz": "06. June 2025",
           "round": "Automotive Knowledge (Excluding Motorbikes)"
+        }
+      ]
+    },
+    {
+      "question": "Which band achieved the 1974 Christmas number one with Lonely This Christmas?",
+      "answer": "Mud",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
         }
       ]
     },
@@ -12283,6 +12839,20 @@
       ]
     },
     {
+      "question": "Which British singer performed a duet of Peace on Earth/Little Drummer Boy with Bing Crosby in 1977?",
+      "answer": "David Bowie",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
+        }
+      ]
+    },
+    {
       "question": "Which British singer released the 2006 hit “Put Your Records On”?",
       "answer": "Corinne Bailey Rae",
       "occurrences": [
@@ -12313,6 +12883,20 @@
         {
           "quiz": "09. September 2025",
           "round": "Film & TV"
+        }
+      ]
+    },
+    {
+      "question": "Which British sports car manufacturer launched the Vixen in 1967?",
+      "answer": "TVR",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
         }
       ]
     },
@@ -12865,6 +13449,20 @@
       ]
     },
     {
+      "question": "Which charitable organisation, famous for its Christmas brass bands, was founded by William and Catherine Booth?",
+      "answer": "The Salvation Army",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
+        }
+      ]
+    },
+    {
       "question": "Which Chaser on The Chase is nicknamed “The Beast”?",
       "answer": "Mark Labbett",
       "occurrences": [
@@ -13201,6 +13799,20 @@
       ]
     },
     {
+      "question": "Which collectible range of soft toys, launched by Ty in 1993, features distinctive red heart-shaped tags?",
+      "answer": "Beanie Babies",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
+        }
+      ]
+    },
+    {
       "question": "Which colour was removed from the original Pride flag partly because the fabric was difficult to source?",
       "answer": "Hot pink",
       "occurrences": [
@@ -13335,6 +13947,20 @@
       ]
     },
     {
+      "question": "Which composer wrote the music for the festive ballet The Nutcracker?",
+      "answer": "Tchaikovsky",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
+        }
+      ]
+    },
+    {
       "question": "Which compound gives tonic water its characteristic bitter taste?",
       "answer": "Quinine.",
       "occurrences": [
@@ -13371,6 +13997,20 @@
         {
           "quiz": "12. December 2025",
           "round": "GENERAL KNOWLEDGE"
+        }
+      ]
+    },
+    {
+      "question": "Which country gifts London its Trafalgar Square Christmas tree each year?",
+      "answer": "Norway",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
         }
       ]
     },
@@ -13539,6 +14179,10 @@
       "answer": "Japan",
       "occurrences": [
         {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
+        {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
         }
@@ -13548,6 +14192,10 @@
       "question": "Which country is represented by these Christmas traditions?",
       "answer": "Australia",
       "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
         {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
@@ -13559,6 +14207,10 @@
       "answer": "Sweden",
       "occurrences": [
         {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
+        {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
         }
@@ -13568,6 +14220,10 @@
       "question": "Which country is represented by these Christmas traditions?",
       "answer": "Mexico",
       "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
         {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
@@ -13579,6 +14235,10 @@
       "answer": "Germany",
       "occurrences": [
         {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
+        {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
         }
@@ -13588,6 +14248,10 @@
       "question": "Which country is represented by these Christmas traditions?",
       "answer": "Italy",
       "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
         {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
@@ -13599,6 +14263,10 @@
       "answer": "Finland",
       "occurrences": [
         {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
+        {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
         }
@@ -13608,6 +14276,10 @@
       "question": "Which country is represented by these Christmas traditions?",
       "answer": "Spain",
       "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
         {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
@@ -13619,6 +14291,10 @@
       "answer": "Iceland",
       "occurrences": [
         {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
+        {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
         }
@@ -13628,6 +14304,10 @@
       "question": "Which country is represented by these Christmas traditions?",
       "answer": "Philippines",
       "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Around the World – 0001"
+        },
         {
           "quiz": "[Saved round]",
           "round": "Christmas Around the World – 0001"
@@ -13779,6 +14459,20 @@
       ]
     },
     {
+      "question": "Which country uses the official postal code H0H 0H0 for letters addressed to Santa Claus?",
+      "answer": "Canada",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
+        }
+      ]
+    },
+    {
       "question": "Which country was IKEA founded in?",
       "answer": "Sweden",
       "occurrences": [
@@ -13913,6 +14607,20 @@
         {
           "quiz": "[Saved round]",
           "round": "General Knowledge"
+        }
+      ]
+    },
+    {
+      "question": "Which Czech car manufacturer produced an SUV named after the Abominable Snowman?",
+      "answer": "Škoda",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
         }
       ]
     },
@@ -14055,6 +14763,20 @@
       ]
     },
     {
+      "question": "Which egg-shaped electronic pet was launched by Bandai in 1996?",
+      "answer": "Tamagotchi",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Toys & Games"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Toys & Games"
+        }
+      ]
+    },
+    {
       "question": "Which electronic band had 1996 hits with “Firestarter” and “Breathe”?",
       "answer": "The Prodigy",
       "occurrences": [
@@ -14135,6 +14857,20 @@
         {
           "quiz": "[Saved round]",
           "round": "General Knowledge: Halloween Special"
+        }
+      ]
+    },
+    {
+      "question": "Which English king was crowned at Westminster Abbey on Christmas Day in 1066?",
+      "answer": "William the Conqueror",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
         }
       ]
     },
@@ -14357,12 +15093,40 @@
       ]
     },
     {
+      "question": "Which female singer duetted with Shane MacGowan on Fairytale of New York?",
+      "answer": "Kirsty MacColl",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
+        }
+      ]
+    },
+    {
       "question": "Which female tennis player has won the most Grand Slam singles titles?",
       "answer": "Margaret Court (24)",
       "occurrences": [
         {
           "quiz": "04. April 2025",
           "round": "Sport"
+        }
+      ]
+    },
+    {
+      "question": "Which festive spice comes from the same fruit as mace?",
+      "answer": "Nutmeg",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
         }
       ]
     },
@@ -14561,6 +15325,20 @@
       ]
     },
     {
+      "question": "Which former X Factor winner released One More Sleep in 2013?",
+      "answer": "Leona Lewis",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
+        }
+      ]
+    },
+    {
       "question": "Which Formula 1 driver won the 2021 World Championship?",
       "answer": "Max Verstappen",
       "occurrences": [
@@ -14641,6 +15419,20 @@
         {
           "quiz": "14. February 2026",
           "round": "Food & Drink"
+        }
+      ]
+    },
+    {
+      "question": "Which fruit forms the base of a traditional Christingle?",
+      "answer": "Orange",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
         }
       ]
     },
@@ -14869,6 +15661,20 @@
         {
           "quiz": "06. June 2025",
           "round": "Food & Drinks"
+        }
+      ]
+    },
+    {
+      "question": "Which Hollywood actor voices the train conductor in The Polar Express?",
+      "answer": "Tom Hanks",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
         }
       ]
     },
@@ -15459,6 +16265,34 @@
       ]
     },
     {
+      "question": "Which model of car produced by Mercury shares its name with one of Santa's reindeer?",
+      "answer": "Comet",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
+        }
+      ]
+    },
+    {
+      "question": "Which model of three-wheeler car shares its name with a bird commonly featured on Christmas cards?",
+      "answer": "Robin (Reliant Robin)",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
+        }
+      ]
+    },
+    {
       "question": "Which modern-day country was known as Ceylon until 1972?",
       "answer": "Sri Lanka",
       "occurrences": [
@@ -15569,6 +16403,20 @@
         {
           "quiz": "03. March 2025",
           "round": "Motorbikes"
+        }
+      ]
+    },
+    {
+      "question": "Which Muppet portrays Charles Dickens in The Muppet Christmas Carol?",
+      "answer": "Gonzo",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
         }
       ]
     },
@@ -15691,6 +16539,20 @@
       ]
     },
     {
+      "question": "Which novelty character beat Take That's Babe to the Christmas number one spot in 1993?",
+      "answer": "Mr Blobby",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
+        }
+      ]
+    },
+    {
       "question": "Which nut gives Frangelico its flavour?",
       "answer": "Hazelnut",
       "occurrences": [
@@ -15707,6 +16569,20 @@
         {
           "quiz": "04. April 2025",
           "round": "Food & Drinks"
+        }
+      ]
+    },
+    {
+      "question": "Which nuts are candied to make the festive French confectionery known as marrons glacés?",
+      "answer": "Chestnuts",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
         }
       ]
     },
@@ -15963,6 +16839,34 @@
       ]
     },
     {
+      "question": "Which popular Christmas chocolate assortment, launched in 1936, was named after a play by J. M. Barrie?",
+      "answer": "Quality Street",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
+        }
+      ]
+    },
+    {
+      "question": "Which popular festive song was originally published in 1857 under the title The One Horse Open Sleigh?",
+      "answer": "Jingle Bells",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
+        }
+      ]
+    },
+    {
       "question": "Which popular singer's real name is Stefani Joanne Angelina Germanotta?",
       "answer": "Lady Gaga",
       "occurrences": [
@@ -16083,6 +16987,20 @@
       ]
     },
     {
+      "question": "Which rock band released Christmas Time (Don't Let the Bells End) in 2003?",
+      "answer": "The Darkness",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
+        }
+      ]
+    },
+    {
       "question": "Which rock band released the Christmas single Thank God It’s Christmas in 1984?",
       "answer": "Queen",
       "occurrences": [
@@ -16109,6 +17027,20 @@
         {
           "quiz": "02. February 2025",
           "round": "General Knowledge"
+        }
+      ]
+    },
+    {
+      "question": "Which saint's feast day is celebrated on Boxing Day in the UK?",
+      "answer": "St Stephen",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas General Knowledge"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas General Knowledge"
         }
       ]
     },
@@ -16233,6 +17165,20 @@
       ]
     },
     {
+      "question": "Which silver coin was traditionally hidden inside a Christmas pudding for good luck?",
+      "answer": "Sixpence",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Food & Drink"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Food & Drink"
+        }
+      ]
+    },
+    {
       "question": "Which singer became famous as the lead vocalist of the band No Doubt?",
       "answer": "Gwen Stefani",
       "occurrences": [
@@ -16317,6 +17263,20 @@
         {
           "quiz": "17.  May 2026",
           "round": "MUSIC"
+        }
+      ]
+    },
+    {
+      "question": "Which singer released the festive single Christmas Tree Farm in 2019?",
+      "answer": "Taylor Swift",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
         }
       ]
     },
@@ -16435,12 +17395,40 @@
       ]
     },
     {
+      "question": "Which South Korean car manufacturer produces the Santa Fe?",
+      "answer": "Hyundai",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Festive Automotive"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Festive Automotive"
+        }
+      ]
+    },
+    {
       "question": "Which Soviet car, produced from 1970, became an unlikely export success in Western Europe?",
       "answer": "Lada (VAZ-2101 - Originally a heavily modified Fiat 124)",
       "occurrences": [
         {
           "quiz": "09. September 2025",
           "round": "Automotive Knowledge"
+        }
+      ]
+    },
+    {
+      "question": "Which space telescope was launched on Christmas Day in 2021?",
+      "answer": "James Webb Space Telescope",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
         }
       ]
     },
@@ -16501,6 +17489,20 @@
         {
           "quiz": "14. February 2026",
           "round": "Sport"
+        }
+      ]
+    },
+    {
+      "question": "Which sport is famously associated with the Christmas Truce of 1914?",
+      "answer": "Football",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Traditions & History"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Traditions & History"
         }
       ]
     },
@@ -17541,6 +18543,20 @@
       ]
     },
     {
+      "question": "Who plays primary school teacher Mr Maddens in the 2009 film Nativity!?",
+      "answer": "Martin Freeman",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Film & TV"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Film & TV"
+        }
+      ]
+    },
+    {
       "question": "Who plays the title character in mystery crime drama Jonathan Creek, which first aired in 1997?",
       "answer": "Alan Davies",
       "occurrences": [
@@ -17775,6 +18791,20 @@
         {
           "quiz": "03. March 2025",
           "round": "Music"
+        }
+      ]
+    },
+    {
+      "question": "Who was the lead singer of Slade when they recorded Merry Xmas Everybody?",
+      "answer": "Noddy Holder",
+      "occurrences": [
+        {
+          "quiz": "TPC Christmas Quiz 2026",
+          "round": "Christmas Music"
+        },
+        {
+          "quiz": "[Saved round]",
+          "round": "Christmas Music"
         }
       ]
     },
