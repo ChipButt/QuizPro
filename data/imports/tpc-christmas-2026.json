@@ -454,5 +454,18 @@
     "distinctQuestions": 1732,
     "indexUpdatedAt": "2026-11-29T02:50:13.559Z"
   },
-  "note": "Approved quiz content manifest; not a verified native QuizPro import format. Round 5 is an existing saved-round reference."
+  "note": "Approved quiz content manifest; not a verified native QuizPro import format. Round 5 is an existing saved-round reference.",
+  "importVerification": {
+    "quizId": "quiz-tpc-christmas-2026",
+    "libraryBlob": "4f9b3c4499604f11a43427138d6e0331ed83a3d6",
+    "writtenQuestions": 70,
+    "pictureQuestions": 10,
+    "preservedPictureAssets": 20,
+    "tieBreakers": 1,
+    "scoredPoints": 80,
+    "savedWrittenRounds": 7,
+    "historyDistinctQuestions": 1803,
+    "verifiedAt": "2026-12-15T04:20:29.882Z",
+    "status": "imported"
+  }
 }
