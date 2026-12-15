@@ -1,0 +1,100 @@
+name: Import TPC Christmas Quiz 2026
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-tpc-christmas-2026.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: quizpro-tpc-christmas-2026-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Import approved questions and existing picture round
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync, existsSync } from "node:fs";
+          const path = "data/quiz-library.json";
+          const source = JSON.parse(readFileSync("data/imports/tpc-christmas-2026.json", "utf8"));
+          const library = JSON.parse(readFileSync(path, "utf8"));
+          const slug = "tpc-christmas-2026";
+          const quizId = "quiz-" + slug;
+          const now = new Date().toISOString();
+          const assert = (ok, message) => { if (!ok) throw new Error(message); };
+          assert(source.title === "TPC Christmas Quiz 2026" && source.date === "2026-12-17", "Wrong source");
+          assert(source.rounds.length === 8 && source.rounds.every((r,i)=>r.number===i+1 && r.approved), "Invalid approved round sequence");
+          assert(source.rounds.filter(r=>r.number!==5).every(r=>r.questions.length===10 && r.questions.every((q,i)=>q.number===i+1 && q.question && q.answer)), "Incomplete written round");
+          assert(source.tieBreaker.approved && source.tieBreaker.numericAnswer===63.1, "Invalid tie-breaker");
+          assert(Array.isArray(library.quizzes)&&Array.isArray(library.roundLibrary)&&Array.isArray(library.media),"Invalid library schema");
+          const pic = library.roundLibrary.find(r=>r.id==="saved-round-christmas-around-the-world-0001");
+          assert(pic && pic.questions.length===10 && pic.questions.every(q=>q.image && q.answerImage), "Missing approved picture round");
+          for(const q of pic.questions) for(const url of [q.image,q.answerImage]) {
+            const prefix="https://chipbutt.github.io/QuizPro/";
+            assert(url.startsWith(prefix) && existsSync(url.slice(prefix.length)), "Missing approved picture: "+url);
+          }
+          const beforeQuizzes=JSON.stringify(library.quizzes), beforeRounds=JSON.stringify(library.roundLibrary), beforeMedia=JSON.stringify(library.media);
+          const oldQuizCount=library.quizzes.length, oldRoundCount=library.roundLibrary.length;
+          const pad=n=>String(n).padStart(2,"0");
+          const categories={1:"General Knowledge",2:"Food & Drink",3:"Film & TV",4:"Automotive",6:"Music (Text Questions)",7:"History",8:"Other"};
+          const alternatives={"Tchaikovsky":["Pyotr Ilyich Tchaikovsky","Tschaikovsky"],"St Stephen":["Saint Stephen","St. Stephen"],"NORAD":["North American Aerospace Defense Command","North American Aerospace Defence Command"],"Škoda":["Skoda"],"Robin (Reliant Robin)":["Robin","Reliant Robin"],"Ten":["10","10 times","Ten times"],"Seven":["7"],"Theodore Roosevelt":["Teddy Roosevelt"],"William the Conqueror":["William I","William the First","William of Normandy"],"James Webb Space Telescope":["James Webb","JWST"],"The Salvation Army":["Salvation Army"],"New York":["New York City","NYC"],"Pac-Man":["Pac Man","Pacman"],"Colonel Mustard":["Col Mustard","Mustard"],"Gimbels":["Gimbel's"],"Bubble and squeak":["Bubble & squeak"]};
+          function makeQuestion(q,n,kind){
+            return {id:["question",slug,kind,pad(n),pad(q.number)].join("-"),number:q.number,text:q.question,answer:q.answer,alternatives:alternatives[q.answer]||[],points:1,type:"Text",options:[],category:"",difficulty:"Medium",image:"",imageName:"",audio:"",audioName:"",answerImage:"",answerImageName:"",answerAudio:"",answerAudioName:"",notes:"",timeLimit:60,autoMark:true};
+          }
+          const existing=library.quizzes.find(q=>q.id===quizId || q.title===source.title);
+          if(existing) {
+            assert(existing.id===quizId && existing.rounds.length===9 && existing.rounds.slice(0,8).every(r=>r.questions.length===10) && existing.rounds[4].librarySourceId===pic.id, "Conflicting existing quiz; no changes made");
+            for(const r of source.rounds.filter(r=>r.number!==5)) assert(r.questions.every((q,i)=>existing.rounds[r.number-1].questions[i].text===q.question&&existing.rounds[r.number-1].questions[i].answer===q.answer),"Existing quiz content differs");
+            console.log("Already imported; no library changes.");
+          } else {
+            const rounds=[], saved=[];
+            for(const r of source.rounds) {
+              const n=r.number;
+              if(n===5) {
+                const {createdAt,updatedAt,...p}=pic;
+                rounds.push({...p,id:"round-"+slug+"-05",order:5,librarySourceId:pic.id,questions:p.questions.map(q=>({...q,id:"question-"+slug+"-quiz-05-"+pad(q.number)}))});
+                continue;
+              }
+              const sid="saved-round-"+slug+"-"+pad(n);
+              assert(!library.roundLibrary.some(x=>x.id===sid),"Conflicting saved round");
+              const base={title:r.title,type:"Standard question round",answerMode:"text",choiceCount:4,instructions:"",scoringRules:"",category:categories[n]};
+              saved.push({...base,id:sid,questions:r.questions.map(q=>makeQuestion(q,n,"library")),createdAt:now,updatedAt:now});
+              rounds.push({...base,id:"round-"+slug+"-"+pad(n),order:n,librarySourceId:sid,questions:r.questions.map(q=>makeQuestion(q,n,"quiz"))});
+            }
+            const tie=makeQuestion({number:1,question:source.tieBreaker.question,answer:source.tieBreaker.answer},9,"quiz");
+            Object.assign(tie,{points:0,autoMark:false,alternatives:["63.1","63.1 m","63.1 meters"],notes:"Closest numerical answer wins. Excluded from the 80-point total."});
+            rounds.push({id:"round-"+slug+"-09",title:"Tie Breaker",type:"Standard question round",answerMode:"text",choiceCount:4,instructions:"Closest answer wins.",scoringRules:"Tie-break only; no points towards the main quiz.",order:9,questions:[tie]});
+            assert(rounds.length===9 && rounds.slice(0,8).every(r=>r.questions.length===10) && rounds.flatMap(r=>r.questions).reduce((sum,q)=>sum+q.points,0)===80 && saved.length===7,"Final validation failed");
+            assert(rounds[4].questions.every((q,i)=>q.image===pic.questions[i].image&&q.answerImage===pic.questions[i].answerImage&&q.answer===pic.questions[i].answer),"Picture round changed");
+            library.quizzes.push({id:quizId,title:source.title,date:source.date,time:"",venue:"",status:"Draft",notes:"Eight scored rounds (80 points) plus one closest-answer tie-breaker.",archived:false,finalLeaderboard:[],rounds});
+            library.roundLibrary.push(...saved);
+            assert(JSON.stringify(library.quizzes.slice(0,oldQuizCount))===beforeQuizzes&&JSON.stringify(library.roundLibrary.slice(0,oldRoundCount))===beforeRounds&&JSON.stringify(library.media)===beforeMedia,"Existing library content changed");
+            library.updatedAt=now;
+            writeFileSync(path,JSON.stringify(library,null,2)+"\n");
+            console.log(JSON.stringify({quiz:source.title,addedQuiz:1,savedRounds:saved.length,scoredRounds:8,questions:80,tieBreakers:1,points:80,pictureAssets:20}));
+          }
+          NODE
+      - name: Refresh question history
+        run: |
+          node --test scripts/check-questions.test.mjs
+          node scripts/build-question-history.mjs
+      - name: Commit only the additive library and history changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/quiz-library.json data/question-history.json
+          if git diff --cached --quiet; then
+            echo "Quiz already imported."
+            exit 0
+          fi
+          git commit -m "QuizPro: import approved TPC Christmas Quiz 2026"
+          git push
