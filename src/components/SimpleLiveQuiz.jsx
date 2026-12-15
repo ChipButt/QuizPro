@@ -25,6 +25,8 @@ import {
 import { QRCodeSVG } from "qrcode.react";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { autoScoreAnswer, computeLeaderboard } from "../utils/quiz.js";
+import { HostTieBreaker } from "./TieBreaker.jsx";
+import { resolvedTieWinner, topTiedTeams, validTieBreaker } from "../utils/tieBreaker.js";
 import {
   createSessionCode,
   createTeamSlot,
@@ -155,6 +157,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
         timerEndsAt: 0,
         timerRoundId: "",
         finalRevealCount: 0,
+        tieBreaker: null,
         audio: { questionId: "", playNonce: 0 },
       },
     }));
@@ -504,6 +507,10 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
   }
 
   function beginFinalReveal() {
+    const tie = state.live?.tieBreaker;
+    if (topTiedTeams(leaderboard).length > 1 && (tie || validTieBreaker(quiz?.tieBreaker)) && !resolvedTieWinner(state, leaderboard)) {
+      if (!window.confirm("First place is still tied. Show final results without resolving the tie-breaker?")) { previewTeamScreen("tie_breaker"); return; }
+    }
     updateLive({
       teamScreen: "final",
       status: "Completed",
@@ -672,12 +679,12 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
           >
             <Menu size={18} />
           </button>
-          <div><span>Teams see</span><strong>R{liveRoundIndex + 1}{liveQuestion ? ` · Q${liveQuestionIndex + 1}` : " · waiting"}</strong></div>
+          <div><span>Teams see</span><strong>{state.live.teamScreen === "tie_breaker" ? "Tie-breaker" : <>R{liveRoundIndex + 1}{liveQuestion ? ` · Q${liveQuestionIndex + 1}` : " · waiting"}</>}</strong></div>
           <div><span>Session</span><strong>{state.live.sessionCode}</strong></div>
           <button
             type="button"
             className={`host-live-banner-timer ${state.live.timerActive ? "active" : ""}`}
-            disabled={liveLocked || !liveRound}
+            disabled={liveLocked || !liveRound || state.live.teamScreen === "tie_breaker"}
             onClick={state.live.timerActive ? cancelTimer : startLockTimer}
           >
             <Clock3 size={15} />
@@ -922,9 +929,10 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
       <nav className="host-live-tabs" aria-label="Live quiz views">
         <button type="button" className={!screenPreview && liveTab === "questions" ? "active" : ""} onClick={() => { setScreenPreview(null); setLiveTab("questions"); }}>Questions</button>
         <button type="button" className={!screenPreview && liveTab === "answers" ? "active" : ""} onClick={() => { setScreenPreview(null); setLiveTab("answers"); }}>Answers</button>
+        <button type="button" className={screenPreview === "tie_breaker" ? "active" : ""} onClick={() => previewTeamScreen("tie_breaker")}>Tie-breaker</button>
       </nav>
 
-      {screenPreview ? (
+      {screenPreview === "tie_breaker" ? <HostTieBreaker key={quiz.id} state={state} quiz={quiz} updateState={updateState} /> : screenPreview ? (
         <section className={`host-screen-preview host-screen-preview-${screenPreview}`}>
           <div className="host-screen-preview-top">
             <div>

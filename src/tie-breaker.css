@@ -1,0 +1,12 @@
+.tie-builder,.tie-host,.tie-team{display:grid;gap:12px;padding:16px;min-width:0}
+.tie-builder{border:1px solid currentColor;border-radius:12px;margin:12px 0}
+.tie-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tie-heading h2,.tie-builder p,.tie-host p,.tie-team p{margin:0}
+.tie-fields,.tie-result{display:grid;gap:12px}
+.tie-fields label,.tie-guess label{display:grid;gap:5px;font-weight:700;min-width:0}
+.tie-fields input,.tie-fields textarea,.tie-guess input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #8794a3;border-radius:8px;background:#fff;color:#182333;font:inherit;font-size:16px}
+.tie-team{align-content:start;text-align:center;overflow-y:auto}
+.tie-guess{display:grid;gap:8px;min-width:0}
+.tie-team .tie-guess{width:100%;max-width:380px;margin:auto}
+.tie-team-row{display:grid;gap:8px;padding:10px;border-bottom:1px solid #8794a3}
+.tie-host .tie-result button,.tie-host>button{justify-self:start}

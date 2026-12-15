@@ -1,3 +1,5 @@
+import { orderByTieBreaker } from "./tieBreaker.js";
+
 export function createId(prefix) {
   return `${prefix}-${Math.random().toString(36).slice(2, 9)}`;
 }
@@ -114,12 +116,13 @@ export function computeLeaderboard(state) {
     }
   }
 
-  return state.teams
+  const leaderboard = state.teams
     .map((team) => ({
       ...team,
       score: scores.get(team.id) ?? 0,
     }))
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  return orderByTieBreaker(state, leaderboard);
 }
 
 export function nextQuestionPosition(quiz, live) {
