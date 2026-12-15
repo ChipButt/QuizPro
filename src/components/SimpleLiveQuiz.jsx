@@ -926,7 +926,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
         </div>
       ) : null}
 
-      <nav className="host-live-tabs" aria-label="Live quiz views">
+      <nav className="host-live-tabs tie-enabled-tabs" aria-label="Live quiz views">
         <button type="button" className={!screenPreview && liveTab === "questions" ? "active" : ""} onClick={() => { setScreenPreview(null); setLiveTab("questions"); }}>Questions</button>
         <button type="button" className={!screenPreview && liveTab === "answers" ? "active" : ""} onClick={() => { setScreenPreview(null); setLiveTab("answers"); }}>Answers</button>
         <button type="button" className={screenPreview === "tie_breaker" ? "active" : ""} onClick={() => previewTeamScreen("tie_breaker")}>Tie-breaker</button>

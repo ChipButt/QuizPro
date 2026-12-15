@@ -10,3 +10,5 @@
 .tie-team .tie-guess{width:100%;max-width:380px;margin:auto}
 .tie-team-row{display:grid;gap:8px;padding:10px;border-bottom:1px solid #8794a3}
 .tie-host .tie-result button,.tie-host>button{justify-self:start}
+
+.simple-host-app .host-live-tabs.tie-enabled-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}

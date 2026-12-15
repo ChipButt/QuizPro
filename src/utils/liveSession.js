@@ -282,7 +282,7 @@ export function buildTeamSnapshot(state, teamToken) {
         }
       : null,
     teamAnswers,
-    ...(state.live?.teamScreen === "tie_breaker" ? { tieBreaker: publicTieBreaker(state, team) } : {}),
+    ...(state.live?.teamScreen === "tie_breaker" ? { tieBreaker: publicTieBreaker(state, team, publishedLeaderboard(state, quiz)) } : {}),
     leaderboard,
     roundScores: completedRoundScores(state, quiz, team),
     waitingFacts: waitingFactsForQuiz(quiz),

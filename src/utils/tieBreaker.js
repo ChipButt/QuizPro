@@ -1,7 +1,7 @@
 // Tie-breakers are deliberately outside rounds, answers and point totals.
 export function numericGuess(value) {
   const raw = String(value ?? "").trim();
-  if (!/^[+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d*)?|\d+(?:\.\d*)?|\.\d+)$/.test(raw)) return null;
+  if (raw.length > 64 || !/^[+-]?(?:\d{1,3}(?:,\d{3})+(?:\.\d*)?|\d+(?:\.\d*)?|\.\d+)$/.test(raw)) return null;
   const number = Number(raw.replace(/,/g, ""));
   return Number.isFinite(number) && Math.abs(number) <= Number.MAX_SAFE_INTEGER ? number : null;
 }
@@ -56,19 +56,31 @@ export function saveTieGuess(state, teamId, id, value) {
   return { ...state, live: { ...state.live, tieBreaker: { ...tie, guesses: { ...tie.guesses, [teamId]: String(value).trim() } } } };
 }
 
+function decimalParts(value) {
+  const raw = String(value).trim().replace(/,/g, "");
+  const [whole, fraction = ""] = raw.replace(/^[+-]/, "").split(".");
+  return { digits: BigInt((whole || "0") + fraction) * (raw.startsWith("-") ? -1n : 1n), scale: fraction.length };
+}
+
 export function tieResult(tie) {
   if (!tie || !validTieBreaker(tie)) return { entries: [], winnerId: null, closestIds: [] };
-  const target = numericGuess(tie.answer);
-  const entries = tie.teamIds.flatMap(id => {
-    const guess = numericGuess(tie.guesses?.[id]);
-    return guess === null ? [] : [{ id, guess, distance: Math.abs(guess - target) }];
-  }).sort((a,b) => a.distance - b.distance);
-  if (!entries.length) return { entries, winnerId: null, closestIds: [] };
-  // Account for the rounding error introduced by floating point subtraction.
-  const best = entries[0];
-  const closestIds = entries.filter(e => Math.abs(e.distance - best.distance) <=
-    2 * Number.EPSILON * Math.max(1, Math.abs(target), Math.abs(e.guess), Math.abs(best.guess))).map(e => e.id);
-  return { entries, closestIds, winnerId: closestIds.length === 1 ? closestIds[0] : null };
+  const target = decimalParts(tie.answer);
+  const ranked = tie.teamIds.flatMap(id => {
+    const raw = tie.guesses?.[id];
+    const guess = numericGuess(raw);
+    return guess === null ? [] : [{ id, guess, exact: decimalParts(raw) }];
+  });
+  // Compare exact decimal differences, avoiding false ties from floating-point rounding.
+  const scale = Math.max(target.scale, ...ranked.map(e => e.exact.scale));
+  const scaled = p => p.digits * (10n ** BigInt(scale - p.scale));
+  const answer = scaled(target);
+  const entries = ranked.map(e => {
+    const delta = scaled(e.exact) - answer;
+    return { id: e.id, guess: e.guess, difference: delta < 0n ? -delta : delta };
+  }).sort((a,b) => a.difference < b.difference ? -1 : a.difference > b.difference ? 1 : 0);
+  const closestIds = entries.length ? entries.filter(e => e.difference === entries[0].difference).map(e => e.id) : [];
+  return { entries: entries.map(e => ({ id: e.id, guess: e.guess, distance: Number(e.difference) / 10 ** scale })),
+    closestIds, winnerId: closestIds.length === 1 ? closestIds[0] : null };
 }
 
 export function changeTiePhase(state, phase) {
@@ -94,12 +106,12 @@ export function orderByTieBreaker(state, leaderboard) {
   return [...leaderboard.filter(t => t.id === winner), ...leaderboard.filter(t => t.id !== winner)];
 }
 
-export function publicTieBreaker(state, team) {
+export function publicTieBreaker(state, team, leaderboard) {
   const tie = state.live?.tieBreaker;
   if (!tie || state.live.teamScreen !== "tie_breaker" || !team) return null;
   const eligible = tie.teamIds.includes(team.id);
   const revealed = tie.phase === "revealed";
-  const winner = revealed ? tieResult(tie).winnerId : null;
+  const winner = revealed ? resolvedTieWinner(state, leaderboard) : null;
   return { id: tie.id, phase: tie.phase, eligible, question: eligible || revealed ? tie.question : "",
     units: tie.units, guess: eligible ? tie.guesses?.[team.id] ?? "" : "",
     ...(revealed ? { answer: tie.answer, winnerId: winner, winnerName: state.teams.find(t => t.id === winner)?.name ?? "" } : {}) };
