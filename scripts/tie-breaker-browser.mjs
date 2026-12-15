@@ -5,7 +5,7 @@ const path = ["/usr/bin/google-chrome","/usr/bin/chromium","/usr/bin/google-chro
 assert.ok(path,"Chrome not installed");
 const browser = await chromium.launch({headless:true, executablePath:path,args:["--no-sandbox"]});
 const origin="http://127.0.0.1:5173";
-const url=origin+"/QuizPro/index.dev.html";
+const url=origin+"/index.dev.html";
 const quiz={id:"test-quiz",title:"Tie-breaker test quiz",rounds:[{id:"r",title:"General Knowledge",type:"Standard question round",category:"General Knowledge",questions:[{id:"q",number:1,text:"Existing question?",answer:"Yes",points:1,type:"Standard",autoMark:false}]}]};
 const errors=[];
 try {
@@ -26,7 +26,7 @@ try {
   await host.getByText("Ready · closest answer wins · no quiz points.").waitFor();
   await host.getByRole("button",{name:"Live Quiz",exact:true}).click();
   await host.getByRole("button",{name:"Tie-breaker",exact:true}).click();
-  await host.getByText("Tied on 1 points: Alpha, Bravo").waitFor();
+  await host.getByText("Tied on 1 point: Alpha, Bravo").waitFor();
   await host.getByRole("button",{name:"Push tie-breaker to teams"}).click();
   const guesses=host.getByRole("textbox",{name:"Numerical guess (m)"});
   await guesses.nth(0).fill("60");

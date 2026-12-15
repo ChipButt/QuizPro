@@ -66,7 +66,7 @@ export function HostTieBreaker({ state, quiz, updateState }) {
   const active = tie && ["open", "locked"].includes(tie.phase);
   return <section className="host-screen-preview tie-host">
     <div className="tie-heading"><h2>Tie-breaker</h2><span>Closest answer wins · 0 points</span></div>
-    {!ready ? <p>Finish revealing and marking all scored rounds first.</p> : tied.length < 2 ? <p>No tie for first place.</p> : <p>Tied on {tied[0].score} points: {tied.map(t => t.name || "Unnamed team").join(", ")}</p>}
+    {!ready ? <p>Finish revealing and marking all scored rounds first.</p> : tied.length < 2 ? <p>No tie for first place.</p> : <p>Tied on {tied[0].score} {tied[0].score === 1 ? "point" : "points"}: {tied.map(t => t.name || "Unnamed team").join(", ")}</p>}
     {!active && !winner ? <><TieFields config={draft} change={updateDraft} />
       <button type="button" className="primary-button" disabled={!canStart} onClick={() => {
         if (tie?.phase === "revealed" && tie.question === String(draft.question).trim()) { window.alert("Use a different question for another attempt."); return; }
