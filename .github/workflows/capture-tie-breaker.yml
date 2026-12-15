@@ -1,0 +1,42 @@
+name: Capture tie-breaker walkthrough
+on:
+  push:
+    branches: ['review/tie-breaker-screenshots-20261215']
+    paths: ['scripts/capture-tie-breaker.mjs','.github/workflows/capture-tie-breaker.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci && npm install --no-save playwright-core
+      - name: Serve production build in an isolated browser
+        run: |
+          mkdir -p /tmp/quizpro-preview
+          ln -s "$PWD" /tmp/quizpro-preview/QuizPro
+          python3 -m http.server 5173 --directory /tmp/quizpro-preview > /tmp/quizpro.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:5173/QuizPro/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/capture-tie-breaker.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-quizpro-tie-breaker-screenshots
+          path: review/tie-breaker-screenshots/
+      - name: Retain screenshots on isolated review branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review/tie-breaker-screenshots/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Capture actual QuizPro test screens"
+          git push
