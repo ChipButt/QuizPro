@@ -1,3 +1,4 @@
+import { TeamTieBreaker } from "./TieBreaker.jsx";
 import {
   ArrowLeft,
   ArrowRight,
@@ -1690,6 +1691,7 @@ export default function TeamView({ sessionCode, teamToken }) {
   if (screen === "finished") return <SessionFinishedScreen status={status} />;
   if (!snapshot.team) return <ConnectionScreen status="error" error="This team QR code is no longer valid." />;
   if (!snapshot.team.nameLocked) return <TeamNameScreen snapshot={snapshot} send={send} status={status} />;
+  if (screen === "tie_breaker") return <TeamChrome status={status}><TeamTieBreaker key={snapshot.tieBreaker?.id || "waiting"} tie={snapshot.tieBreaker} team={snapshot.team} status={status} send={send} /></TeamChrome>;
   if (screen === "leaderboard") return <LeaderboardScreen snapshot={snapshot} status={status} />;
   if (screen === "final") return <FinalScreen snapshot={snapshot} status={status} />;
   if (screen === "lobby" || screen === "round_locked" || !question) {

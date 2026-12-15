@@ -1,0 +1,74 @@
+import { chromium } from "playwright-core";
+import { existsSync } from "node:fs";
+import assert from "node:assert/strict";
+const path = ["/usr/bin/google-chrome","/usr/bin/chromium","/usr/bin/google-chrome-stable"].find(existsSync);
+assert.ok(path,"Chrome not installed");
+const browser = await chromium.launch({headless:true, executablePath:path,args:["--no-sandbox"]});
+const origin="http://127.0.0.1:5173";
+const url=origin+"/index.dev.html";
+const quiz={id:"test-quiz",title:"Tie-breaker test quiz",rounds:[{id:"r",title:"General Knowledge",type:"Standard question round",category:"General Knowledge",questions:[{id:"q",number:1,text:"Existing question?",answer:"Yes",points:1,type:"Standard",autoMark:false}]}]};
+const errors=[];
+try {
+  const host=await browser.newPage({viewport:{width:1280,height:900}});
+  host.on("pageerror",e=>errors.push(e.message));
+  host.on("dialog",d=>d.accept());
+  await host.route("**/data/quiz-library.json*",r=>r.fulfill({json:{schema:2,quizzes:[quiz],roundLibrary:[],media:[]}}));
+  await host.route("**/*",r=>r.request().url().startsWith(origin)||r.request().url().includes("/data/quiz-library.json")?r.fallback():r.abort());
+  await host.addInitScript(({quiz})=>localStorage.setItem("quizmaster-pro-state-v2",JSON.stringify({
+    quizzes:[quiz],selectedQuizId:quiz.id,teams:[{id:"a",name:"Alpha",token:"ta",nameLocked:true},{id:"b",name:"Bravo",token:"tb",nameLocked:true},{id:"c",name:"Charlie",token:"tc",nameLocked:true}],answers:{q:{a:{score:1},b:{score:1},c:{score:0}}},
+    live:{sessionActive:true,sessionCode:"TST123",quizId:quiz.id,roundIndex:0,questionIndex:0,teamScreen:"leaderboard",revealedRounds:{r:true}}
+  })),{quiz});
+  await host.goto(url+"#/host");
+  await host.getByRole("button",{name:"Add tie-breaker"}).click();
+  await host.getByLabel("Question",{exact:true}).fill("How many metres?");
+  await host.getByLabel("Correct numerical answer").fill("63.1");
+  await host.getByLabel("Units (optional)").fill("m");
+  await host.getByText("Ready · closest answer wins · no quiz points.").waitFor();
+  await host.getByRole("button",{name:"Live Quiz",exact:true}).click();
+  await host.getByRole("button",{name:"Tie-breaker",exact:true}).click();
+  await host.getByText("Tied on 1 point: Alpha, Bravo").waitFor();
+  await host.getByRole("button",{name:"Push tie-breaker to teams"}).click();
+  const guesses=host.getByRole("textbox",{name:"Numerical guess (m)"});
+  await guesses.nth(0).fill("60");
+  await host.getByRole("button",{name:"Save manual guess"}).nth(0).click();
+  await guesses.nth(1).fill("63");
+  await host.getByRole("button",{name:"Save manual guess"}).nth(1).click();
+  await host.getByRole("button",{name:"Lock guesses (2/2)"}).click();
+  await host.getByRole("button",{name:"Reveal answer and result"}).click();
+  await host.getByText("Bravo wins the tie-breaker. Quiz points unchanged.").waitFor();
+  const saved=await host.evaluate(()=>JSON.parse(localStorage.getItem("quizmaster-pro-state-v2")));
+  assert.equal(saved.quizzes[0].rounds.length,1);
+  assert.equal(saved.quizzes[0].rounds[0].questions[0].points,1);
+  assert.equal(saved.live.tieBreaker.phase,"revealed");
+  assert.equal(saved.answers.q.b.score,1);
+  await host.close();
+
+  const team=await browser.newPage({viewport:{width:390,height:844}});
+  team.on("pageerror",e=>errors.push(e.message));
+  await team.route("**/*",r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+  await team.goto(url+"#/join/__PREVIEW__/question");
+  await team.locator(".team-page").waitFor();
+  const base={type:"snapshot",sessionActive:true,quiz:{id:"test-quiz",title:"Test",totalRounds:1},team:{id:"b",name:"Bravo",nameLocked:true},live:{teamScreen:"tie_breaker",roundIndex:0,questionIndex:-1},round:null,teamAnswers:{},leaderboard:[],roundScores:[]};
+  const push=async tie=>team.evaluate(snapshot=>window.postMessage({type:"quiz-preview-snapshot",snapshot},window.location.origin),{...base,tieBreaker:tie});
+  const open={id:"t",phase:"open",eligible:true,question:"How many metres?",units:"m",guess:""};
+  await push(open);
+  await team.getByRole("heading",{name:"How many metres?"}).waitFor();
+  assert.equal(await team.getByText("Correct answer:").count(),0);
+  await team.evaluate(()=>{window.__lastTieMessage=null;window.addEventListener("message",e=>{if(e.data?.type==="quiz-taker-preview-action")window.__lastTieMessage=e.data.message;});});
+  await team.getByRole("textbox",{name:"Numerical guess (m)"}).fill("63");
+  await team.getByRole("button",{name:"Submit guess"}).click();
+  await team.waitForFunction(()=>window.__lastTieMessage?.type==="tie-breaker-guess");
+  assert.deepEqual(await team.evaluate(()=>window.__lastTieMessage),{type:"tie-breaker-guess",id:"t",value:"63"});
+  await push({...open,guess:"63"});
+  await team.getByText("Guess saved").waitFor();
+  await push({...open,phase:"locked",guess:"63"});
+  await team.getByText("Guesses locked. Your guess: 63").waitFor();
+  assert.equal(await team.getByRole("textbox",{name:"Numerical guess (m)"}).count(),0);
+  await push({...open,phase:"revealed",guess:"63",answer:"63.1",winnerId:"b",winnerName:"Bravo"});
+  await team.getByRole("heading",{name:"You won the tie-breaker!"}).waitFor();
+  await push({...open,eligible:false});
+  await team.getByText("Teams tied for first place are playing a tie-breaker. Please wait.").waitFor();
+  assert.equal(await team.getByRole("textbox").count(),0);
+  assert.deepEqual(errors,[]);
+  console.log("Actual host builder, host session and mobile team screen passed.");
+} finally {await browser.close();}

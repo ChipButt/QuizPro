@@ -1,0 +1,32 @@
+name: Tie-breaker validation
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/tie-breaker.test.mjs'
+      - '.github/workflows/tie-breaker-check.yml'
+  push:
+    branches: ['feature/optional-tie-breaker-20261215']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node --test scripts/tie-breaker.test.mjs
+      - run: npm run build
+      - run: npm install --no-save playwright-core
+      - name: Check real host and mobile team screens
+        run: |
+          (npm run dev -- --host 127.0.0.1 > /tmp/quizpro.log 2>&1 &)
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5173/index.dev.html >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/tie-breaker-browser.mjs

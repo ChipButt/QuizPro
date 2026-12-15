@@ -1,3 +1,4 @@
+import { orderByTieBreaker, publicTieBreaker, saveTieGuess } from "./tieBreaker.js";
 import { autoScoreAnswer, createId } from "./quiz.js";
 import { waitingFactsForQuiz } from "../data/waitingFacts.js";
 
@@ -120,12 +121,13 @@ function publishedLeaderboard(state, quiz) {
     }
   }
 
-  return (state.teams ?? [])
+  const leaderboard = (state.teams ?? [])
     .map((team) => ({
       ...team,
       score: scores.get(team.id) ?? 0,
     }))
     .sort((a, b) => b.score - a.score || String(a.name || "").localeCompare(String(b.name || "")));
+  return orderByTieBreaker(state, leaderboard);
 }
 
 function roundScoreForTeam(state, round, teamId) {
@@ -280,6 +282,7 @@ export function buildTeamSnapshot(state, teamToken) {
         }
       : null,
     teamAnswers,
+    ...(state.live?.teamScreen === "tie_breaker" ? { tieBreaker: publicTieBreaker(state, team, publishedLeaderboard(state, quiz)) } : {}),
     leaderboard,
     roundScores: completedRoundScores(state, quiz, team),
     waitingFacts: waitingFactsForQuiz(quiz),
@@ -311,7 +314,10 @@ export function applyTeamMessage(state, teamToken, message) {
     };
   }
 
+  if (message.type === "tie-breaker-guess") return saveTieGuess(state, team.id, message.id, message.value);
+
   if (message.type === "save-answer") {
+    if (state.live?.teamScreen === "tie_breaker") return state;
     const round = getLiveRound(state);
     if (!round || isTeamRoundLocked(state, round.id, team.id)) return state;
 

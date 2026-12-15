@@ -1,6 +1,7 @@
 import { Copy, FileAudio, FileImage, Plus, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { createId, getSelectedQuiz } from "../utils/quiz.js";
+import { TieBreakerBuilder } from "./TieBreaker.jsx";
 import { prepareQuizImage, readMediaAsDataUrl } from "../utils/media.js";
 
 const ROUND_CHOICES = [
@@ -580,6 +581,8 @@ export default function SimpleQuizBuilder({ state, updateState }) {
                 <button className="ghost-button compact" onClick={duplicateQuiz}><Copy size={14} /> Duplicate</button>
                 <button className="danger-soft-button compact" onClick={deleteQuiz}><Trash2 size={14} /> Delete</button>
               </div>
+
+              <TieBreakerBuilder key={quiz.id} quiz={quiz} state={state} updateState={updateState} />
 
               <div className="simple-round-strip">
                 {(quiz.rounds ?? []).map((round, index) => (
