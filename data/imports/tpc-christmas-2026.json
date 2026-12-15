@@ -1,0 +1,458 @@
+{
+  "title": "TPC Christmas Quiz 2026",
+  "date": "2026-12-17",
+  "status": "approved",
+  "roundCount": 8,
+  "questionCount": 80,
+  "rounds": [
+    {
+      "number": 1,
+      "title": "Christmas General Knowledge",
+      "type": "standard",
+      "approved": true,
+      "questionCount": 10,
+      "questions": [
+        {
+          "number": 1,
+          "question": "Which composer wrote the music for the festive ballet The Nutcracker?",
+          "answer": "Tchaikovsky"
+        },
+        {
+          "number": 2,
+          "question": "In which ocean is the Australian territory of Christmas Island located?",
+          "answer": "Indian Ocean"
+        },
+        {
+          "number": 3,
+          "question": "According to the Gospel of Luke, from which town did Mary and Joseph travel to Bethlehem?",
+          "answer": "Nazareth"
+        },
+        {
+          "number": 4,
+          "question": "In which region of Finland is Santa Claus's official hometown located?",
+          "answer": "Lapland"
+        },
+        {
+          "number": 5,
+          "question": "What is the name of the Grinch's pet dog?",
+          "answer": "Max"
+        },
+        {
+          "number": 6,
+          "question": "Which country gifts London its Trafalgar Square Christmas tree each year?",
+          "answer": "Norway"
+        },
+        {
+          "number": 7,
+          "question": "What name is given to the Scottish celebration of New Year's Eve?",
+          "answer": "Hogmanay"
+        },
+        {
+          "number": 8,
+          "question": "What is the nickname of Bob Cratchit's youngest son in A Christmas Carol?",
+          "answer": "Tiny Tim"
+        },
+        {
+          "number": 9,
+          "question": "Which American-Canadian military organisation famously tracks Santa's journey on Christmas Eve?",
+          "answer": "NORAD"
+        },
+        {
+          "number": 10,
+          "question": "Which saint's feast day is celebrated on Boxing Day in the UK?",
+          "answer": "St Stephen"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Christmas Food & Drink",
+      "type": "standard",
+      "approved": true,
+      "questionCount": 10,
+      "questions": [
+        {
+          "number": 1,
+          "question": "In which English city did Terry's Chocolate Orange originate?",
+          "answer": "York"
+        },
+        {
+          "number": 2,
+          "question": "Which popular Christmas chocolate assortment, launched in 1936, was named after a play by J. M. Barrie?",
+          "answer": "Quality Street"
+        },
+        {
+          "number": 3,
+          "question": "Which alcoholic drink is mixed with lemonade to make a traditional Snowball cocktail?",
+          "answer": "Advocaat"
+        },
+        {
+          "number": 4,
+          "question": "What traditional British dish is made by frying leftover potatoes and cabbage, often on Boxing Day?",
+          "answer": "Bubble and squeak"
+        },
+        {
+          "number": 5,
+          "question": "What is the name of the animal fat traditionally used in Christmas pudding, obtained from around the kidneys of cattle or sheep?",
+          "answer": "Suet"
+        },
+        {
+          "number": 6,
+          "question": "Which silver coin was traditionally hidden inside a Christmas pudding for good luck?",
+          "answer": "Sixpence"
+        },
+        {
+          "number": 7,
+          "question": "What is the English name for the French Christmas dessert Bûche de Noël?",
+          "answer": "Yule log"
+        },
+        {
+          "number": 8,
+          "question": "What is the name of the traditional German Christmas fruit bread often dusted with icing sugar?",
+          "answer": "Stollen"
+        },
+        {
+          "number": 9,
+          "question": "Which nuts are candied to make the festive French confectionery known as marrons glacés?",
+          "answer": "Chestnuts"
+        },
+        {
+          "number": 10,
+          "question": "Which festive spice comes from the same fruit as mace?",
+          "answer": "Nutmeg"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Christmas Film & TV",
+      "type": "standard",
+      "approved": true,
+      "questionCount": 10,
+      "questions": [
+        {
+          "number": 1,
+          "question": "In the original Home Alone, which European city are Kevin's family travelling to for Christmas?",
+          "answer": "Paris"
+        },
+        {
+          "number": 2,
+          "question": "In the 2003 film Elf, which department store does Buddy work in?",
+          "answer": "Gimbels"
+        },
+        {
+          "number": 3,
+          "question": "Who plays primary school teacher Mr Maddens in the 2009 film Nativity!?",
+          "answer": "Martin Freeman"
+        },
+        {
+          "number": 4,
+          "question": "In the Christmas episode of Friends, what animal does Ross dress up as to teach his son about Hanukkah?",
+          "answer": "Armadillo"
+        },
+        {
+          "number": 5,
+          "question": "Which actress played Donna Noble in the 2006 Doctor Who Christmas special, The Runaway Bride?",
+          "answer": "Catherine Tate"
+        },
+        {
+          "number": 6,
+          "question": "Which actor plays Scott Calvin in the 1994 film The Santa Clause?",
+          "answer": "Tim Allen"
+        },
+        {
+          "number": 7,
+          "question": "Which Muppet portrays Charles Dickens in The Muppet Christmas Carol?",
+          "answer": "Gonzo"
+        },
+        {
+          "number": 8,
+          "question": "In Love Actually, whose CD does Emma Thompson's character receive from her husband for Christmas?",
+          "answer": "Joni Mitchell"
+        },
+        {
+          "number": 9,
+          "question": "What is the title of the song played during the flying sequence in the 1982 animated film The Snowman?",
+          "answer": "Walking in the Air"
+        },
+        {
+          "number": 10,
+          "question": "Which Hollywood actor voices the train conductor in The Polar Express?",
+          "answer": "Tom Hanks"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Festive Automotive",
+      "type": "standard",
+      "approved": true,
+      "questionCount": 10,
+      "questions": [
+        {
+          "number": 1,
+          "question": "Which British sports car manufacturer launched the Vixen in 1967?",
+          "answer": "TVR"
+        },
+        {
+          "number": 2,
+          "question": "Which model of three-wheeler car shares its name with a bird commonly featured on Christmas cards?",
+          "answer": "Robin (Reliant Robin)"
+        },
+        {
+          "number": 3,
+          "question": "Which Czech car manufacturer produced an SUV named after the Abominable Snowman?",
+          "answer": "Škoda"
+        },
+        {
+          "number": 4,
+          "question": "Which model of car produced by Mercury shares its name with one of Santa's reindeer?",
+          "answer": "Comet"
+        },
+        {
+          "number": 5,
+          "question": "According to the Highway Code, stopping distances on icy roads can be how many times greater than on dry roads?",
+          "answer": "Ten"
+        },
+        {
+          "number": 6,
+          "question": "In which year did the famous Coca-Cola Christmas trucks first appear in television adverts?",
+          "answer": "1995"
+        },
+        {
+          "number": 7,
+          "question": "The traditional Boxing Day races at Mallory Park are named after which festive dessert?",
+          "answer": "Plum pudding"
+        },
+        {
+          "number": 8,
+          "question": "Which South Korean car manufacturer produces the Santa Fe?",
+          "answer": "Hyundai"
+        },
+        {
+          "number": 9,
+          "question": "Which American car manufacturer, known for its bowtie-shaped badge, was named after a Swiss racing driver born on Christmas Day in 1878?",
+          "answer": "Chevrolet"
+        },
+        {
+          "number": 10,
+          "question": "In engine oil grades such as 5W-30 and 10W-40, what does the letter W stand for?",
+          "answer": "Winter"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Christmas Around the World – 0001",
+      "type": "existing_picture_round",
+      "approved": true,
+      "questionCount": 10,
+      "savedRoundReference": "Christmas Around the World – 0001",
+      "answerIndexUnordered": [
+        "Japan",
+        "Australia",
+        "Sweden",
+        "Mexico",
+        "Germany",
+        "Italy",
+        "Finland",
+        "Spain",
+        "Iceland",
+        "Philippines"
+      ],
+      "note": "Use the original saved round with its original question order and approved question and answer images. Images and their order are not embedded in this manifest."
+    },
+    {
+      "number": 6,
+      "title": "Christmas Music",
+      "type": "standard",
+      "approved": true,
+      "questionCount": 10,
+      "questions": [
+        {
+          "number": 1,
+          "question": "Which female singer duetted with Shane MacGowan on Fairytale of New York?",
+          "answer": "Kirsty MacColl"
+        },
+        {
+          "number": 2,
+          "question": "In which language was the Christmas carol Silent Night originally written?",
+          "answer": "German"
+        },
+        {
+          "number": 3,
+          "question": "Which novelty character beat Take That's Babe to the Christmas number one spot in 1993?",
+          "answer": "Mr Blobby"
+        },
+        {
+          "number": 4,
+          "question": "Which British singer performed a duet of Peace on Earth/Little Drummer Boy with Bing Crosby in 1977?",
+          "answer": "David Bowie"
+        },
+        {
+          "number": 5,
+          "question": "Which band achieved the 1974 Christmas number one with Lonely This Christmas?",
+          "answer": "Mud"
+        },
+        {
+          "number": 6,
+          "question": "Which popular festive song was originally published in 1857 under the title The One Horse Open Sleigh?",
+          "answer": "Jingle Bells"
+        },
+        {
+          "number": 7,
+          "question": "Which former X Factor winner released One More Sleep in 2013?",
+          "answer": "Leona Lewis"
+        },
+        {
+          "number": 8,
+          "question": "Which rock band released Christmas Time (Don't Let the Bells End) in 2003?",
+          "answer": "The Darkness"
+        },
+        {
+          "number": 9,
+          "question": "Who was the lead singer of Slade when they recorded Merry Xmas Everybody?",
+          "answer": "Noddy Holder"
+        },
+        {
+          "number": 10,
+          "question": "Which singer released the festive single Christmas Tree Farm in 2019?",
+          "answer": "Taylor Swift"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Christmas Traditions & History",
+      "type": "standard",
+      "approved": true,
+      "questionCount": 10,
+      "questions": [
+        {
+          "number": 1,
+          "question": "Which English king was crowned at Westminster Abbey on Christmas Day in 1066?",
+          "answer": "William the Conqueror"
+        },
+        {
+          "number": 2,
+          "question": "Which sport is famously associated with the Christmas Truce of 1914?",
+          "answer": "Football"
+        },
+        {
+          "number": 3,
+          "question": "In Alpine folklore, what horned creature accompanies St Nicholas and punishes naughty children?",
+          "answer": "Krampus"
+        },
+        {
+          "number": 4,
+          "question": "Which fruit forms the base of a traditional Christingle?",
+          "answer": "Orange"
+        },
+        {
+          "number": 5,
+          "question": "In which year did Queen Elizabeth II deliver her first televised Christmas message?",
+          "answer": "1957"
+        },
+        {
+          "number": 6,
+          "question": "According to the Gospel of Luke, which angel told Mary that she would give birth to Jesus?",
+          "answer": "Gabriel"
+        },
+        {
+          "number": 7,
+          "question": "Which space telescope was launched on Christmas Day in 2021?",
+          "answer": "James Webb Space Telescope"
+        },
+        {
+          "number": 8,
+          "question": "Which American city has held its famous Rockefeller Center Christmas tree lighting ceremony since 1933?",
+          "answer": "New York"
+        },
+        {
+          "number": 9,
+          "question": "Which country uses the official postal code H0H 0H0 for letters addressed to Santa Claus?",
+          "answer": "Canada"
+        },
+        {
+          "number": 10,
+          "question": "Which charitable organisation, famous for its Christmas brass bands, was founded by William and Catherine Booth?",
+          "answer": "The Salvation Army"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Christmas Toys & Games",
+      "type": "standard",
+      "approved": true,
+      "questionCount": 10,
+      "questions": [
+        {
+          "number": 1,
+          "question": "In which country was the Rubik's Cube invented?",
+          "answer": "Hungary"
+        },
+        {
+          "number": 2,
+          "question": "Which American president inspired the name of the teddy bear?",
+          "answer": "Theodore Roosevelt"
+        },
+        {
+          "number": 3,
+          "question": "How many discs can fit inside a standard Connect 4 grid?",
+          "answer": "42"
+        },
+        {
+          "number": 4,
+          "question": "Which egg-shaped electronic pet was launched by Bandai in 1996?",
+          "answer": "Tamagotchi"
+        },
+        {
+          "number": 5,
+          "question": "In the traditional board game Cluedo, which character is represented by the yellow playing piece?",
+          "answer": "Colonel Mustard"
+        },
+        {
+          "number": 6,
+          "question": "The name LEGO comes from two words meaning \"play well\" in which language?",
+          "answer": "Danish"
+        },
+        {
+          "number": 7,
+          "question": "How many cards is each player dealt at the beginning of a standard game of UNO?",
+          "answer": "Seven"
+        },
+        {
+          "number": 8,
+          "question": "In which classic arcade game are the four enemies named Blinky, Pinky, Inky and Clyde?",
+          "answer": "Pac-Man"
+        },
+        {
+          "number": 9,
+          "question": "Which collectible range of soft toys, launched by Ty in 1993, features distinctive red heart-shaped tags?",
+          "answer": "Beanie Babies"
+        },
+        {
+          "number": 10,
+          "question": "In classic Trivial Pursuit, which category is represented by the pink wedge?",
+          "answer": "Entertainment"
+        }
+      ]
+    }
+  ],
+  "tieBreaker": {
+    "question": "According to Guinness World Records, how long, in metres, was the world's longest Christmas cracker, made in Buckinghamshire in 2001?",
+    "answer": "63.1 metres",
+    "numericAnswer": 63.1,
+    "unit": "metres",
+    "scoring": "closest answer wins",
+    "approved": true,
+    "source": "https://www.guinnessworldrecords.com/world-records/largest-christmas-cracker-"
+  },
+  "historyCheck": {
+    "source": "ChipButt/QuizPro/data/question-history.json",
+    "distinctQuestions": 1732,
+    "indexUpdatedAt": "2026-11-29T02:50:13.559Z"
+  },
+  "note": "Approved quiz content manifest; not a verified native QuizPro import format. Round 5 is an existing saved-round reference."
+}
