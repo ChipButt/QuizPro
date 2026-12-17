@@ -41,4 +41,4 @@ http://127.0.0.1:5173/#/join/CAA824
 npm run build
 ```
 
-<!-- pages-redeploy: 2026-09-24T15:57Z -->
+<!-- pages-redeploy: 2026-12-17T19:43Z -->
