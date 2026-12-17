@@ -140,13 +140,32 @@ export function useGitHubQuizLibrary(state, updateState) {
     const roundLibrary = library.roundLibrary;
     const media = library.media;
     updateState((current) => {
-      const selectedStillExists = quizzes.some((quiz) => quiz.id === current.selectedQuizId);
+      // A library sync must not replace or delete the quiz currently being run.
+      // For migration from the old media-free local cache, only refill matching
+      // missing media; the current question order and IDs remain authoritative.
+      const active = current.live?.sessionActive && current.quizzes.find(q => q.id === current.live.quizId);
+      let merged = quizzes;
+      if (active) {
+        const remote = quizzes.find(q => q.id === active.id);
+        const remoteQuestions = new Map((remote?.rounds ?? []).flatMap(r => r.questions ?? []).map(q => [q.id,q]));
+        const restored = {...active, rounds:(active.rounds ?? []).map(r=>({...r, questions:(r.questions ?? []).map(q=>{
+          const matching=remoteQuestions.get(q.id);
+          if (!matching) return q;
+          const fields={};
+          for(const field of ["image","audio","answerImage","answerAudio"]) {
+            if(!q[field] && matching[field]) fields[field]=matching[field];
+          }
+          return {...q,...fields};
+        })}))};
+        merged=quizzes.some(q=>q.id===active.id)?quizzes.map(q=>q.id===active.id?restored:q):[...quizzes,restored];
+      }
+      const selectedStillExists = merged.some((quiz) => quiz.id === current.selectedQuizId);
       return {
         ...current,
-        quizzes,
+        quizzes: merged,
         roundLibrary,
         media,
-        selectedQuizId: selectedStillExists ? current.selectedQuizId : quizzes[0]?.id || "",
+        selectedQuizId: selectedStillExists ? current.selectedQuizId : merged[0]?.id || "",
       };
     });
     setBaseline(remoteFingerprint);
@@ -412,7 +431,7 @@ export function useGitHubQuizLibrary(state, updateState) {
         if (cancelled) return;
         setLogin(userLogin);
         const localFingerprint = fingerprint(snapshotFromState(stateRef.current));
-        if (baselineRef.current && localFingerprint !== baselineRef.current) {
+        if (!stateRef.current.live?.sessionActive && baselineRef.current && localFingerprint !== baselineRef.current) {
           await saveLibrary(token);
         } else {
           setStatus("ready");
@@ -446,7 +465,7 @@ export function useGitHubQuizLibrary(state, updateState) {
   }, []);
 
   useEffect(() => {
-    if (!remoteLoaded || !baselineRef.current) return undefined;
+    if (!remoteLoaded || !baselineRef.current || state.live?.sessionActive) return undefined;
     if (currentFingerprint === baselineRef.current) return undefined;
 
     if (!token) {

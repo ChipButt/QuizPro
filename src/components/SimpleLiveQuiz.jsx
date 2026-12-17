@@ -95,6 +95,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
   const [table, setTable] = useState("");
   const [players, setPlayers] = useState(4);
   const [selectedTeamId, setSelectedTeamId] = useState(null);
+  const [copiedJoin,setCopiedJoin] = useState(false);
   const [timerChoice, setTimerChoice] = useState(30);
   const timerSeconds = useCountdown(state.live?.timerEndsAt, state.live?.timerActive);
   const hostAudioRef = useRef(null);
@@ -243,17 +244,19 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
     setReviewQuestionIndex(0);
   }
 
-  function pushReviewedQuestion({ answerReview = false } = {}) {
-    if (!reviewRound || !reviewQuestion) return;
+  function pushReviewedQuestion({ answerReview = false, roundIndex = reviewRoundIndex, questionIndex = reviewQuestionIndex } = {}) {
+    const targetRound = quiz?.rounds?.[roundIndex];
+    const targetQuestion = targetRound?.questions?.[questionIndex];
+    if (!targetQuestion) return;
     updateState((current) => {
       const askedQuestionIds = Array.from(new Set([
         ...(current.live?.askedQuestionIds ?? []),
-        reviewQuestion.id,
+        targetQuestion.id,
       ]));
       const answerReviewPushedQuestionIds = answerReview
         ? Array.from(new Set([
             ...(current.live?.answerReviewPushedQuestionIds ?? []),
-            reviewQuestion.id,
+            targetQuestion.id,
           ]))
         : (current.live?.answerReviewPushedQuestionIds ?? []);
 
@@ -263,11 +266,11 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
           ...current.live,
           status: "Live",
           teamScreen: "question",
-          roundIndex: reviewRoundIndex,
-          questionIndex: reviewQuestionIndex,
+          roundIndex,
+          questionIndex,
           askedQuestionIds,
           answerReviewPushedQuestionIds,
-          answerReviewQuestionId: answerReview ? reviewQuestion.id : "",
+          answerReviewQuestionId: answerReview ? targetQuestion.id : "",
           answerReviewAnswerVisible: false,
           timerActive: false,
           timerEndsAt: 0,
@@ -277,6 +280,8 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
         },
       };
     });
+    setReviewRoundIndex(roundIndex);
+    setReviewQuestionIndex(questionIndex);
   }
 
   function toggleLiveAnswer() {
@@ -596,6 +601,9 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
     }
   }
 
+  if (state.live?.sessionActive && !quiz) {
+    return <main className="simple-page"><section className="simple-card"><h1>Recovering the active quiz</h1><p>Session {state.live.sessionCode} and its teams are still saved. The quiz library is not available yet. Do not start a new quiz.</p><button className="ghost-button" onClick={()=>window.location.reload()}>Retry recovery</button></section></main>;
+  }
   if (!state.live?.sessionActive || !quiz) {
     return (
       <main className="simple-page simple-live-page planuf-live-page">
@@ -679,7 +687,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
           >
             <Menu size={18} />
           </button>
-          <div><span>Teams see</span><strong>{state.live.teamScreen === "tie_breaker" ? "Tie-breaker" : <>R{liveRoundIndex + 1}{liveQuestion ? ` · Q${liveQuestionIndex + 1}` : " · waiting"}</>}</strong></div>
+          <div><span>Teams see</span><strong>{({lobby:"Waiting",round_locked:"Answers locked",leaderboard:"Leaderboard",final:"Final results",tie_breaker:"Tie-breaker",round_review:"Round review"})[state.live.teamScreen] || `Round ${liveRoundIndex + 1} · Q${liveQuestionIndex + 1}`}</strong></div>
           <div><span>Session</span><strong>{state.live.sessionCode}</strong></div>
           <button
             type="button"
@@ -695,8 +703,14 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
         <button type="button" className="host-manage-teams-button" onClick={openTeamsPanel}>
           <Users size={16} />
           <span>Manage Teams</span>
-          <b>{state.teams.length}</b>
+          <b>{network.connectedCount}/{state.teams.length}</b>
         </button>
+        <div className="host-workflow-shortcuts">
+          <button type="button" onClick={()=>togglePanel("answers")}><Check size={15}/> All answers</button>
+          <button type="button" onClick={()=>togglePanel("round")}><Lock size={15}/> Round controls</button>
+          <button type="button" onClick={()=>previewTeamScreen("leaderboard")}><Trophy size={15}/> Leaderboard</button>
+          <button type="button" onClick={()=>setControlsOpen(open=>!open)}><Settings2 size={15}/> More</button>
+        </div>
 
         {controlsOpen ? (
           <div className="host-live-controls-popout">
@@ -755,6 +769,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
                       className={`host-team-tile ${team.paid ? "paid" : ""}`}
                       onClick={() => setSelectedTeamId(team.id)}
                     >
+                      <span className={`host-team-online ${network.connectedTokens?.includes(team.token) ? "online" : ""}`}>{network.connectedTokens?.includes(team.token) ? "Connected" : "Offline"}</span>
                       {team.table ? <span className="host-team-tile-table">Table {team.table}</span> : null}
                       <span className="host-team-tile-players">{Math.max(1, Number(team.players) || 1)} Player{Number(team.players) === 1 ? "" : "s"}</span>
                       <strong>{team.name || "No Team Name"}</strong>
@@ -913,6 +928,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
                 size={512}
                 marginSize={2}
               />
+              <button className="ghost-button" type="button" onClick={async()=>{try{await navigator.clipboard.writeText(joinUrl(state.live.sessionCode, selectedTeam.token));setCopiedJoin(true);setTimeout(()=>setCopiedJoin(false),2500);}catch{window.prompt("Copy the team link",joinUrl(state.live.sessionCode,selectedTeam.token));}}}>{copiedJoin ? "Link copied" : "Copy team join link"}</button>
             </div>
 
             <button
@@ -1033,7 +1049,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
           ) : null}
         </section>
       ) : (
-      <section className="host-question-workspace">
+      <section className="host-question-workspace quiz-host-workspace-v2">
         <div className="host-round-carousel">
           {quiz.rounds.map((item, index) => (
             <button key={item.id} className={`${index === reviewRoundIndex ? "selected" : ""} ${index === liveRoundIndex ? "live-on-teams" : ""}`} onClick={() => reviewRoundAt(index)}>
@@ -1057,7 +1073,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
             <div className="host-live-top-navigation">
               <button className="icon-step-button host-question-step previous" disabled={reviewQuestionIndex <= 0} onClick={() => setReviewQuestionIndex((index) => Math.max(0, index - 1))}><ArrowLeft size={16} /> Previous</button>
               {liveTab === "questions" ? (
-                <button className="icon-step-button host-question-step next" disabled={!canReviewNext} onClick={() => setReviewQuestionIndex((index) => Math.min(reviewRound.questions.length - 1, index + 1))}>Next <ArrowRight size={16} /></button>
+                <button className="icon-step-button host-question-step next" disabled={!canReviewNext} onClick={() => setReviewQuestionIndex((index) => Math.min(reviewRound.questions.length - 1, index + 1))}>Preview next <ArrowRight size={16} /></button>
               ) : (
                 <button
                   className={reviewQuestionAnswerVisible ? "icon-step-button host-question-step next" : "primary-button host-answer-flow-button"}
@@ -1072,8 +1088,8 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
             {reviewQuestion ? (
               <div className="host-focus-question-card">
                 <div className="host-review-kicker">
-                  <span>HOST REVIEW</span>
-                  {reviewingLiveQuestion ? <b>ON TEAM SCREENS</b> : reviewQuestionAsked ? <em>Already asked</em> : <em>Private preview</em>}
+                  <span>Round {reviewRoundIndex+1} · Question {reviewQuestionIndex+1} of {reviewRound.questions.length}</span>
+                  {reviewingLiveQuestion && state.live.teamScreen === "question" ? <b>ON TEAM SCREENS</b> : reviewQuestionAsked ? <em>Already asked · private preview</em> : <em>Private preview</em>}
                 </div>
                 {reviewQuestion.image ? <img src={reviewQuestion.image} alt={reviewQuestion.imageName || "Question"} /> : null}
                 <div className={`host-question-title-row ${liveTab === "answers" ? "answers-mode" : ""}`}>
@@ -1081,7 +1097,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
                   {liveTab === "questions" ? (
                     <button
                       className={`host-question-live-button ${reviewingLiveQuestion ? "is-live" : reviewQuestionAsked ? "was-asked" : ""}`}
-                      disabled={reviewingLiveQuestion || reviewQuestionAsked}
+                      disabled={reviewingLiveQuestion || reviewQuestionAsked || reviewRoundIndex !== liveRoundIndex || liveLocked}
                       onClick={pushReviewedQuestion}
                     >
                       {reviewingLiveQuestion ? <><Check size={16} /> Question Live</> : reviewQuestionAsked ? <><Check size={16} /> Question Asked</> : <><Send size={16} /> Send Question</>}
@@ -1089,6 +1105,10 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
                   ) : null}
                 </div>
 
+                {liveTab === "questions" && reviewingLiveQuestion && state.live.teamScreen === "question" && !liveLocked ? <div className="host-next-action">
+                  {canReviewNext ? <button type="button" className="primary-button" onClick={()=>pushReviewedQuestion({roundIndex:reviewRoundIndex,questionIndex:reviewQuestionIndex+1})}>Send next question <ArrowRight size={18}/></button> : <button type="button" className="primary-button" onClick={()=>togglePanel("round")}>Finish round <Lock size={18}/></button>}
+                  {state.live.revealMode === "question" ? <button type="button" className="ghost-button" onClick={toggleLiveAnswer}>{liveQuestionRevealed ? "Hide answer" : "Reveal answer"}</button> : null}
+                </div> : null}
                 <div className="host-answer-key"><span>CORRECT ANSWER</span><strong>{reviewQuestion.answer || (reviewQuestion.answerImage || reviewQuestion.answerAudio ? "Media answer" : "No answer set")}</strong></div>
 
                 {liveTab === "answers" && (reviewQuestion.answerImage || reviewQuestion.answerAudio) ? (
@@ -1116,8 +1136,15 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
               </div>
             ) : null}
 
+            {reviewQuestionAsked ? <section className="host-current-responses">
+              <header><strong>Question {reviewQuestionIndex+1} responses</strong><span>{Object.values(reviewAnswers).filter(a=>String(a?.text??"").trim()).length}/{state.teams.length} answered</span></header>
+              {state.teams.map(team=>{
+                const a=reviewAnswers[team.id];
+                return <div key={team.id} className="host-current-response"><span className={`host-connection-dot ${network.connectedTokens?.includes(team.token) ? "online" : ""}`} aria-label={network.connectedTokens?.includes(team.token) ? "Connected" : "Offline"}/><strong>{team.name || `Table ${team.table || "?"}`}</strong><span className="host-response-copy">{a?.text || "Waiting…"}</span><div className="round-answer-marks">{a ? <><button aria-label={`Mark ${team.name} incorrect`} onClick={()=>markAnswer(reviewQuestion.id,team.id,0)} className={a.status==="incorrect"?"selected incorrect":""}>0</button><button aria-label={`Mark ${team.name} half points`} onClick={()=>markAnswer(reviewQuestion.id,team.id,Number(reviewQuestion.points??1)/2)} className={a.status==="half"?"selected half":""}>½</button><button aria-label={`Mark ${team.name} correct`} onClick={()=>markAnswer(reviewQuestion.id,team.id,Number(reviewQuestion.points??1))} className={a.status==="correct"?"selected correct":""}>✓</button></>:null}</div></div>;
+              })}
+            </section> : null}
             {askedReviewQuestions.length ? (
-              <section className="host-answer-matrix-section">
+              <details className="host-answer-matrix-section quiz-full-answer-matrix"><summary>Round answer grid · {askedReviewQuestions.length} questions</summary>
                 <div className="host-answer-matrix-heading">
                   <div>
                     <span>LIVE ANSWER GRID</span>
@@ -1180,7 +1207,7 @@ export default function SimpleLiveQuiz({ state, updateState, network }) {
                     ))}
                   </div>
                 </div>
-              </section>
+              </details>
             ) : (
               <div className="host-answer-matrix-empty">Send the first question to start the live answer grid.</div>
             )}

@@ -1,3 +1,4 @@
+import { reconcilePendingAnswers, readPendingAnswers, writePendingAnswers } from "../utils/pendingAnswers.js";
 import { RELAY_READY, RELAY_URL, RelayPeer } from "../utils/relayPeer.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { WAITING_FACT_POOL } from "../data/waitingFacts.js";
@@ -240,6 +241,20 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
   const [status, setStatus] = useState(previewMode ? "online" : restoredFinishedSnapshot ? "finished" : "connecting");
   const [error, setError] = useState("");
   const [resumeNonce, setResumeNonce] = useState(0);
+  const pendingKey = `quizpro-pending-v1:${sessionCode}:${teamToken}`;
+  const [pendingAnswers,setPendingAnswers] = useState(()=>previewMode?{}:readPendingAnswers(pendingKey));
+  const pendingRef=useRef(pendingAnswers);
+  const snapshotRef=useRef(null);
+  const statusRef=useRef(status);
+  statusRef.current=status;
+  const replacePending=useCallback(next=>{
+    if(JSON.stringify(next)===JSON.stringify(pendingRef.current))return;
+    pendingRef.current=next;
+    writePendingAnswers(pendingKey,next);
+    setPendingAnswers(next);
+  },[pendingKey]);
+  const retryConnection=useCallback(()=>{setStatus("reconnecting");setError("");setResumeNonce(n=>n+1);},[]);
+
   const connectionRef = useRef(null);
   const peerRef = useRef(null);
   const mediaCacheRef = useRef(new Map());
@@ -275,6 +290,7 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
     let failures = 0;
     let retryTimer;
     let watchdog;
+    let heartbeat;
     let terminal = false;
 
     function closeTransport() {
@@ -293,6 +309,8 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
     function clearTimers() {
       window.clearTimeout(retryTimer);
       window.clearTimeout(watchdog);
+      window.clearInterval(heartbeat);
+      heartbeat=undefined;
     }
 
     function retry(id, reason) {
@@ -361,9 +379,13 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
             if (!isCurrent(id)) return;
             if (message?.type === "snapshot") {
               const hydratedMessage = hydrateSnapshotMedia(message, mediaCacheRef.current);
+              snapshotRef.current=hydratedMessage;
+              const result=reconcilePendingAnswers(pendingRef.current,hydratedMessage);
+              replacePending(result.pending);
               window.clearTimeout(watchdog);
               failures = 0;
               if (hydratedMessage.live?.teamScreen === "finished") {
+                clearTimers();
                 finishedRef.current = true;
                 storeFinishedSnapshot(sessionCode, teamToken, hydratedMessage);
                 setSnapshot(hydratedMessage);
@@ -371,13 +393,20 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
                 setError("");
                 return;
               }
+              if(hydratedMessage.protocolVersion>=3){
+                watch(id,45000,"The host stopped responding. Reconnecting…");
+                if(!heartbeat)heartbeat=window.setInterval(()=>{
+                  if(!isCurrent(id))return;
+                  try{conn.send({type:"hello",teamToken});}catch{retry(id,"The connection stopped responding. Retrying…");}
+                },15000);
+              }
               setSnapshot(hydratedMessage);
               setStatus("online");
               setError("");
               return;
             }
             if (message?.type === "session-finished") {
-              window.clearTimeout(watchdog);
+              clearTimers();
               finishedRef.current = true;
               setSnapshot((current) => {
                 const finishedSnapshot = {
@@ -431,7 +460,7 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
       clearTimers();
       closeTransport();
     };
-  }, [sessionCode, teamToken, previewMode, resumeNonce]);
+  }, [sessionCode, teamToken, previewMode, resumeNonce, replacePending]);
 
   useEffect(() => {
     if (previewMode) return undefined;
@@ -443,15 +472,17 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
       setResumeNonce((value) => value + 1);
     };
 
+    let hiddenAt=0;
     const onVisibilityChange = () => {
       if (document.visibilityState === "hidden") {
         wasHiddenRef.current = true;
+        hiddenAt=Date.now();
         return;
       }
 
       if (document.visibilityState === "visible" && wasHiddenRef.current) {
         wasHiddenRef.current = false;
-        resumeConnection();
+        if(statusRef.current!=="online" || Date.now()-hiddenAt>15000) resumeConnection();
       }
     };
 
@@ -463,10 +494,12 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
 
     document.addEventListener("visibilitychange", onVisibilityChange);
     window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("online", resumeConnection);
 
     return () => {
       document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("online", resumeConnection);
     };
   }, [previewMode, sessionCode, teamToken]);
 
@@ -487,6 +520,21 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
     return () => window.removeEventListener("message", onPreviewMessage);
   }, [previewMode]);
 
+  useEffect(()=>{
+    if(previewMode || status!=="online" || !Object.values(pendingAnswers).some(entry=>!entry.failed))return undefined;
+    const flush=()=>{
+      const conn=connectionRef.current;
+      if(!conn?.open||!snapshotRef.current)return;
+      const result=reconcilePendingAnswers(pendingRef.current,snapshotRef.current);
+      replacePending(result.pending);
+      // A stale server snapshot may have arrived just before a new edit; only
+      // resend pending values, never overwrite a newer local draft.
+      for(const message of result.send)try{conn.send(message);}catch{}
+    };
+    const timer=window.setInterval(flush,1400);
+    return()=>window.clearInterval(timer);
+  },[previewMode,status,pendingAnswers,replacePending]);
+
   const send = useCallback((message) => {
     if (previewMode) {
       window.parent?.postMessage({ type: "quiz-taker-preview-action", message }, window.location.origin);
@@ -502,10 +550,15 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
       });
       return true;
     }
+    if(message?.type==="save-answer"){
+      const roundId=snapshotRef.current?.round?.id;
+      if(!roundId)return false;
+      replacePending({...pendingRef.current,[message.questionId]:{roundId,text:String(message.text??"").slice(0,500),updatedAt:Date.now()}});
+    }
     const conn = connectionRef.current;
-    if (!conn?.open) return false;
+    if (!conn?.open || statusRef.current!=="online") return false;
     try { conn.send(message); return true; } catch { return false; }
-  }, [previewMode]);
+  }, [previewMode,replacePending]);
 
-  return { snapshot, status, error, send };
+  return { snapshot, status, error, send, pendingAnswers, retryConnection };
 }

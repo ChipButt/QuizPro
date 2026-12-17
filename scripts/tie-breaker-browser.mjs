@@ -1,7 +1,7 @@
 import { chromium } from "playwright-core";
 import { existsSync } from "node:fs";
 import assert from "node:assert/strict";
-const path = ["/usr/bin/google-chrome","/usr/bin/chromium","/usr/bin/google-chrome-stable"].find(existsSync);
+const path = process.env.CHROMIUM_PATH || ["/usr/bin/google-chrome","/usr/bin/chromium","/usr/bin/google-chrome-stable"].find(existsSync);
 assert.ok(path,"Chrome not installed");
 const browser = await chromium.launch({headless:true, executablePath:path,args:["--no-sandbox"]});
 const origin="http://127.0.0.1:5173";
@@ -19,6 +19,7 @@ try {
     live:{sessionActive:true,sessionCode:"TST123",quizId:quiz.id,roundIndex:0,questionIndex:0,teamScreen:"leaderboard",revealedRounds:{r:true}}
   })),{quiz});
   await host.goto(url+"#/host");
+  await host.getByRole("button",{name:"Quizzes",exact:true}).click();
   await host.getByRole("button",{name:"Add tie-breaker"}).click();
   await host.getByLabel("Question",{exact:true}).fill("How many metres?");
   await host.getByLabel("Correct numerical answer").fill("63.1");
@@ -36,11 +37,11 @@ try {
   await host.getByRole("button",{name:"Lock guesses (2/2)"}).click();
   await host.getByRole("button",{name:"Reveal answer and result"}).click();
   await host.getByText("Bravo wins the tie-breaker. Quiz points unchanged.").waitFor();
-  const saved=await host.evaluate(()=>JSON.parse(localStorage.getItem("quizmaster-pro-state-v2")));
-  assert.equal(saved.quizzes[0].rounds.length,1);
-  assert.equal(saved.quizzes[0].rounds[0].questions[0].points,1);
-  assert.equal(saved.live.tieBreaker.phase,"revealed");
-  assert.equal(saved.answers.q.b.score,1);
+  const saved=await host.evaluate(()=>JSON.parse(localStorage.getItem("quizpro-session-checkpoint-v3")));
+  assert.equal(saved.activeQuiz.rounds.length,1);
+  assert.equal(saved.activeQuiz.rounds[0].questions[0].points,1);
+  assert.equal(saved.session.live.tieBreaker.phase,"revealed");
+  assert.equal(saved.session.answers.q.b.score,1);
   await host.close();
 
   const team=await browser.newPage({viewport:{width:390,height:844}});

@@ -27,6 +27,7 @@ import "./quiz-taker-timer-v12.css";
 import "./quizmaster-preview.css";
 import "./unified-typography.css";
 import "./quiz-layout-editor.css";
+import "./quizpro-overhaul.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>

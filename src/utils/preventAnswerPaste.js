@@ -1,4 +1,4 @@
-const ANSWER_SELECTOR = ".live-team-page .answer-input-shell textarea";
+const ANSWER_SELECTOR = ".live-team-page .answer-input-shell textarea, .live-team-page .quiz-flow-answer-input";
 let noticeTimer = null;
 
 function isQuizAnswerField(target) {

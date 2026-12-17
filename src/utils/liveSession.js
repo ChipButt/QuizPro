@@ -317,7 +317,7 @@ export function applyTeamMessage(state, teamToken, message) {
   if (message.type === "tie-breaker-guess") return saveTieGuess(state, team.id, message.id, message.value);
 
   if (message.type === "save-answer") {
-    if (state.live?.teamScreen === "tie_breaker") return state;
+    if (!state.live?.sessionActive || state.live?.teamScreen === "tie_breaker") return state;
     const round = getLiveRound(state);
     if (!round || isTeamRoundLocked(state, round.id, team.id)) return state;
 
@@ -328,6 +328,8 @@ export function applyTeamMessage(state, teamToken, message) {
     if (questionIsRevealed(state, round.id, question.id)) return state;
 
     const text = String(message.text ?? "").trim().slice(0, 500);
+    // Retries of an already accepted answer must not clear manual marking.
+    if (String(state.answers?.[question.id]?.[team.id]?.text ?? "") === text) return state;
 
     if (!text) {
       const currentQuestionAnswers = { ...(state.answers?.[question.id] ?? {}) };

@@ -493,9 +493,14 @@ function getRoute() {
 }
 
 function HostApp() {
-  const { state, updateState, resetState, storageError } = useQuizState();
+  const recovery = useQuizState();
+  if (!recovery.state) return <main className="quiz-recovery-loading" role="status">Restoring QuizPro…</main>;
+  return <RecoveredHostApp {...recovery} />;
+}
+
+function RecoveredHostApp({state, updateState, resetState, storageError, backupStatus, recovered}) {
   const sharedLibrary = useGitHubQuizLibrary(state, updateState);
-  return <HostShell state={state} updateState={updateState} resetState={resetState} sharedLibrary={sharedLibrary} storageError={storageError} />;
+  return <HostShell state={state} updateState={updateState} resetState={resetState} sharedLibrary={sharedLibrary} storageError={storageError} backupStatus={backupStatus} recovered={recovered} />;
 }
 
 function TeamPreview({ stage }) {

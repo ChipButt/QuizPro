@@ -1,8 +1,9 @@
-import { CalendarDays, Home, Radio } from "lucide-react";
+import { CalendarDays, Home, Radio, Download, CheckCircle2, ShieldAlert } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { navItems } from "../data/seed.js";
 import { useLiveHostNetwork } from "../hooks/useLiveHostNetwork.js";
 import { getSelectedQuiz } from "../utils/quiz.js";
+import { exportRecovery, parseRecoveryFile } from "../utils/quizRecovery.js";
 import DocxQuizImport from "./DocxQuizImport.jsx";
 import GitHubLibraryStatus from "./GitHubLibraryStatus.jsx";
 import SimpleDashboard from "./SimpleDashboard.jsx";
@@ -108,8 +109,23 @@ function TopBar({ state }) {
   );
 }
 
-export default function HostShell({ state, updateState, sharedLibrary, storageError }) {
-  const [activePage, setActivePage] = useState("Quizzes");
+export default function HostShell({ state, updateState, sharedLibrary, storageError, backupStatus, recovered }) {
+  const [activePage, setActivePage] = useState(state.live?.sessionActive ? "Live Quiz" : "Quizzes");
+  const restoreInput=useRef(null);
+  const [restoreError,setRestoreError]=useState("");
+  async function restoreFile(event){
+    const file=event.target.files?.[0];
+    event.target.value="";
+    if(!file)return;
+    try{
+      const recoveredState=parseRecoveryFile(await file.text());
+      if(state.live?.sessionActive)throw new Error("Finish or back up the current active session first.");
+      if(!window.confirm("Restore this QuizPro backup on this device? Your current local quiz state will be replaced."))return;
+      updateState(recoveredState);
+      setActivePage(recoveredState.live?.sessionActive?"Live Quiz":"Quizzes");
+      setRestoreError("");
+    }catch(error){setRestoreError(error.message || "Could not restore this backup.");}
+  }
   const network = useLiveHostNetwork(state, updateState);
 
   const page = useMemo(() => {
@@ -136,6 +152,14 @@ export default function HostShell({ state, updateState, sharedLibrary, storageEr
       <Sidebar activePage={activePage} setActivePage={setActivePage} />
       <div className="host-main">
         <TopBar state={state} />
+        {state.live?.sessionActive || state.teams?.length ? <div className="host-recovery-bar" role="status">
+          <span className={backupStatus === "saved" ? "recovery-ok" : "recovery-pending"}>
+            {backupStatus === "saved" ? <CheckCircle2 size={16} /> : <ShieldAlert size={16} />}
+            {backupStatus === "saved" ? (recovered ? "Session restored · recovery saved" : "Session recovery saved") : backupStatus === "saving" ? "Saving recovery…" : backupStatus === "disk-only" ? "Device backup saved" : "Backup needs attention"}
+          </span>
+          <button type="button" className="host-backup-button" onClick={() => exportRecovery(state)}><Download size={15} /> Download backup</button>
+        </div> : null}
+        {!state.live?.sessionActive ? <div className="host-recovery-bar"><button type="button" className="host-backup-button" onClick={()=>restoreInput.current?.click()}>Restore recovery file</button><input ref={restoreInput} type="file" accept=".json,application/json" hidden onChange={restoreFile}/>{restoreError?<span role="alert">{restoreError}</span>:null}</div>:null}
         {storageError ? <div className="storage-warning">{storageError}</div> : null}
         {page}
       </div>

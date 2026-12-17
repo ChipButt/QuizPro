@@ -79,12 +79,16 @@ function TeamChrome({ children, status, keyboardActive = false, rail = null, pag
 
     root.classList.add("quiz-taker-active");
     body?.classList.add("quiz-taker-active");
+    const responsive=pageClass.includes("quiz-flow-v2");
+    if(responsive){root.classList.add("quiz-flow-root");body?.classList.add("quiz-flow-root");}
 
     return () => {
       root.classList.remove("quiz-taker-active");
       body?.classList.remove("quiz-taker-active");
+      root.classList.remove("quiz-flow-root");
+      body?.classList.remove("quiz-flow-root");
     };
-  }, []);
+  }, [pageClass]);
 
   const connectionLabel = status === "online"
     ? "Connected to Quiz Host"
@@ -156,6 +160,14 @@ function useVisibleViewportHeight() {
     const update = () => {
       const height = Math.max(320, Math.round(viewport?.height ?? window.innerHeight));
       document.documentElement.style.setProperty("--team-visible-height", `${height}px`);
+      const focused=document.activeElement;
+      if(focused?.matches?.(".quiz-flow-answer-input, .quiz-flow-name-input")){
+        requestAnimationFrame(()=>{
+          const rect=focused.getBoundingClientRect();
+          const bottom=(viewport?.offsetTop??0)+(viewport?.height??window.innerHeight);
+          if(rect.bottom>bottom-12) focused.scrollIntoView({block:"nearest",behavior:"instant"});
+        });
+      }
     };
 
     update();
@@ -176,16 +188,15 @@ function formatScore(value) {
   return Number.isInteger(number) ? String(number) : number.toFixed(1).replace(/\.0$/, "");
 }
 
-function ConnectionScreen({ status, error }) {
-  return (
-    <TeamChrome status={status}>
-      <section className="team-card live-team-card connection-card">
-        {status === "error" ? <WifiOff size={36} /> : <Wifi size={36} />}
-        <h1>{status === "error" ? "Team link unavailable" : "Connecting…"}</h1>
-        {error ? <p>{error}</p> : null}
-      </section>
-    </TeamChrome>
-  );
+function ConnectionScreen({ status, error, retryConnection }) {
+  return <TeamChrome status={status} pageClass="quiz-flow-v2">
+    <section className="quiz-flow-card quiz-connection-card" role="status">
+      {status === "error" ? <WifiOff size={38}/> : <Wifi size={38}/>}
+      <h1>{status === "error" ? "Team link unavailable" : "Connecting to the quiz…"}</h1>
+      {error ? <p>{error}</p> : <p>Keep this page open. We'll reconnect automatically.</p>}
+      {retryConnection ? <button className="quiz-flow-primary" type="button" onClick={retryConnection}>Try again</button> : null}
+    </section>
+  </TeamChrome>;
 }
 
 function SessionFinishedScreen({ status }) {
@@ -281,7 +292,7 @@ function TeamNamePencilIcon() {
   );
 }
 
-function TeamNameScreen({ snapshot, send, status }) {
+function TeamNameScreen({ snapshot, send, status, legacy = false }) {
   const [name, setName] = useState("");
 
   function submit(event) {
@@ -291,6 +302,17 @@ function TeamNameScreen({ snapshot, send, status }) {
     send({ type: "set-team-name", name: clean });
   }
 
+  if (!legacy) return <TeamChrome status={status} pageClass="quiz-flow-v2">
+    <section className="quiz-flow-card quiz-flow-name-card">
+      <div className="quiz-flow-name-meta"><span>Table <strong>{snapshot.team?.table||"—"}</strong></span><span>Players <strong>{snapshot.team?.players||1}</strong></span></div>
+      <Crown size={42}/>
+      <h1>Give your team a name</h1>
+      <form onSubmit={submit}>
+        <label><span>Team name</span><input className="quiz-flow-name-input" value={name} onChange={e=>setName(e.target.value)} maxLength={60} autoComplete="off" enterKeyHint="done" placeholder="Your team name"/></label>
+        <button className="quiz-flow-primary" disabled={!name.trim()||status!=="online"}><Lock size={18}/> Lock in team name</button>
+      </form>
+    </section>
+  </TeamChrome>;
   return (
     <TeamChrome status={status} pageClass="team-name-screen">
       <section className="team-name-stage">
@@ -714,7 +736,7 @@ function FinalScreen({ snapshot, status }) {
 
 export default function TeamView({ sessionCode, teamToken }) {
   useVisibleViewportHeight();
-  const { snapshot, status, error, send } = useLiveTeamNetwork(sessionCode, teamToken);
+  const { snapshot, status, error, send, pendingAnswers, retryConnection } = useLiveTeamNetwork(sessionCode, teamToken);
 
   useEffect(() => {
     if (sessionCode !== "__PREVIEW__") return undefined;
@@ -1521,7 +1543,7 @@ export default function TeamView({ sessionCode, teamToken }) {
   }, [sessionCode, teamToken]);
 
   const [viewIndex, setViewIndex] = useState(0);
-  const [drafts, setDrafts] = useState({});
+  const [drafts, setDrafts] = useState(()=>Object.fromEntries(Object.entries(pendingAnswers).map(([id,entry])=>[id,entry.text])));
   const [audioBlocked, setAudioBlocked] = useState(false);
   const [newQuestionWaiting, setNewQuestionWaiting] = useState(false);
   const teamAudioRef = useRef(null);
@@ -1662,8 +1684,8 @@ export default function TeamView({ sessionCode, teamToken }) {
       : "";
 
   const answeredCount = useMemo(
-    () => questions.filter((item) => String(drafts[item.id] ?? snapshot?.teamAnswers?.[item.id]?.text ?? "").trim()).length,
-    [questions, drafts, snapshot?.teamAnswers],
+    () => questions.filter((item) => String(snapshot?.teamAnswers?.[item.id]?.text ?? "").trim()).length,
+    [questions, snapshot?.teamAnswers],
   );
   const totalRoundQuestions = Number(snapshot?.round?.totalQuestions ?? 0);
 
@@ -1687,10 +1709,10 @@ export default function TeamView({ sessionCode, teamToken }) {
     audio.play().then(() => setAudioBlocked(false)).catch(() => setAudioBlocked(true));
   }
 
-  if (!snapshot) return <ConnectionScreen status={status} error={error} />;
+  if (!snapshot) return <ConnectionScreen status={status} error={error} retryConnection={retryConnection} />;
   if (screen === "finished") return <SessionFinishedScreen status={status} />;
-  if (!snapshot.team) return <ConnectionScreen status="error" error="This team QR code is no longer valid." />;
-  if (!snapshot.team.nameLocked) return <TeamNameScreen snapshot={snapshot} send={send} status={status} />;
+  if (!snapshot.team) return <ConnectionScreen status="error" error="This team QR code is no longer valid." retryConnection={retryConnection} />;
+  if (!snapshot.team.nameLocked) return <TeamNameScreen snapshot={snapshot} send={send} status={status} legacy={sessionCode==="__PREVIEW__" && teamToken==="team-name-editor"} />;
   if (screen === "tie_breaker") return <TeamChrome status={status}><TeamTieBreaker key={snapshot.tieBreaker?.id || "waiting"} tie={snapshot.tieBreaker} team={snapshot.team} status={status} send={send} /></TeamChrome>;
   if (screen === "leaderboard") return <LeaderboardScreen snapshot={snapshot} status={status} />;
   if (screen === "final") return <FinalScreen snapshot={snapshot} status={status} />;
@@ -1725,6 +1747,45 @@ export default function TeamView({ sessionCode, teamToken }) {
   const canGoBack = viewIndex > 0;
   const canGoForward = viewIndex < questions.length - 1;
   const showNewQuestionAlert = Boolean(newQuestionWaiting && viewIndex < hostQuestionIndex && canGoForward);
+
+  // Production gameplay uses one fluid document layout. Keep the legacy
+  // pixel-position editor isolated to its explicitly named editor previews.
+  const legacyEditor = sessionCode === "__PREVIEW__" && /-editor$/.test(teamToken);
+  if (!legacyEditor) {
+    const pending = pendingAnswers[question.id];
+    const answerStatus = pending?.failed ? "Not received before the round closed" : pending || answerSaving ? (status==="online" ? "Sending…" : "Saved on this phone · waiting for connection") : submitted ? "Answer received" : questionLocked ? "Answers locked" : " ";
+    const displayedImage = (question.revealed && question.answerImage) || question.image;
+    return <TeamChrome status={status} pageClass="quiz-flow-v2">
+      <section className="quiz-flow-card">
+        <div className="quiz-flow-team"><strong>{snapshot.team.name}</strong><span>{answeredCount}/{totalRoundQuestions || questions.length} saved</span></div>
+        <div className="quiz-flow-round" data-layout-label="Round title">{snapshot.round?.title || "Round"}</div>
+        <nav className="quiz-flow-nav" aria-label="Questions">
+          <button type="button" disabled={!canGoBack} onClick={()=>setViewIndex(i=>Math.max(0,i-1))} aria-label="Previous question"><ArrowLeft size={22}/><span>Prev</span></button>
+          <strong>Question {question.number ?? viewIndex+1} of {totalRoundQuestions || questions.length}</strong>
+          <button type="button" disabled={!canGoForward} onClick={()=>setViewIndex(i=>Math.min(questions.length-1,i+1))} aria-label="Next question"><span>{showNewQuestionAlert?"New":"Next"}</span><ArrowRight size={22}/></button>
+        </nav>
+        {snapshot.live?.timerActive ? <div className={`quiz-flow-timer ${countdown<=10?"urgent":""}`} role="timer"><span>Round ends in</span><b>{countdown}s</b></div> : null}
+        {status!=="online" && !questionLocked ? <div className="quiz-flow-connection-warning"><span>Connection interrupted. Your answer stays on this phone.</span><button onClick={retryConnection}>Retry</button></div> : null}
+        <div className={`quiz-flow-question ${displayedImage?"with-image":""}`}>
+          {hasQuestionText ? <h1 data-layout-label="Question text">{question.text}</h1> : null}
+          {displayedImage ? <div className="quiz-flow-image" data-layout-label="Question image box">
+            <img src={displayedImage} alt={question.revealed&&question.answerImage?question.answerImageName||"Answer image":question.imageName||"Question image"}/>
+          </div> : null}
+          {question.audio ? <div className="quiz-flow-audio"><Volume2 size={18}/><strong>{question.audioName||"Audio question"}</strong><audio ref={teamAudioRef} preload="metadata" src={question.audio}/><button type="button" onClick={replayAudio}>{audioBlocked?"Play":"Replay"}</button></div> : null}
+        </div>
+        <div className="quiz-flow-answers">
+          {isMultipleChoice ? <div className="quiz-flow-choices">{question.options.map((option,index)=>{
+            const item=option && typeof option==="object"?option:{text:String(option??"")};
+            const value=String(item.text??"").trim()||`Option ${String.fromCharCode(65+index)}`;
+            if(!item.image&&!String(item.text??"").trim())return null;
+            return <button type="button" key={index} disabled={questionLocked} aria-pressed={draft===value} className={`${draft===value?"selected":""} ${question.revealed && value===correctAnswer?"correct":""}`} onClick={()=>chooseAnswer(value)}><span>{String.fromCharCode(65+index)}</span><div>{item.image?<img src={item.image} alt={item.imageName||value}/>:null}{item.text?<strong>{item.text}</strong>:null}</div></button>;
+          })}</div> : <label className="quiz-flow-answer-label" data-layout-label="Your answer box"><span>Your answer</span><textarea className="quiz-flow-answer-input" value={draft} onChange={e=>setDraft(e.target.value)} disabled={questionLocked} rows={2} maxLength={500} placeholder="Type your answer…" enterKeyHint="done" onFocus={e=>{const field=e.currentTarget;window.setTimeout(()=>{if(document.activeElement===field)field.scrollIntoView({block:"nearest",behavior:"instant"});},250);}} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();e.currentTarget.blur();}}}/></label>}
+          <div className={`quiz-flow-answer-status ${pending?.failed?"failed":submitted?"received":""}`} role="status">{answerStatus}</div>
+          {question.revealed && hasAnswerReveal ? <div className={`quiz-flow-correct ${answerResultClass}`} data-layout-label="Correct answer panel"><span>Correct answer</span>{correctAnswer?<strong>{correctAnswer}</strong>:null}{question.answerAudio?<audio controls preload="metadata" src={question.answerAudio}/>:null}</div>:null}
+        </div>
+      </section>
+    </TeamChrome>;
+  }
 
   return (
     <TeamChrome

@@ -115,10 +115,10 @@ export function useLiveHostNetwork(state, updateState) {
         mediaCache = new Map();
         mediaCacheRef.current.set(teamToken, mediaCache);
       }
-      const snapshot = buildTeamSnapshot(stateRef.current, teamToken);
+      const snapshot = {...buildTeamSnapshot(stateRef.current, teamToken), protocolVersion:3};
       conn.send(dedupeSnapshotMedia(snapshot, mediaCache));
     } catch {
-      // Connection cleanup is handled by PeerJS close/error events.
+      mediaCacheRef.current.delete(teamToken);
     }
   }
 
@@ -183,6 +183,10 @@ export function useLiveHostNetwork(state, updateState) {
                 conn.close();
                 return;
               }
+              if(teamToken===token && connectionsRef.current.get(token)===conn){
+                sendSnapshot(token,conn);
+                return;
+              }
               teamToken = token;
               const previous = connectionsRef.current.get(teamToken);
               if (previous && previous !== conn) previous.close();
@@ -194,7 +198,11 @@ export function useLiveHostNetwork(state, updateState) {
             }
 
             if (!teamToken || connectionsRef.current.get(teamToken) !== conn) return;
-            updateRef.current((current) => applyTeamMessage(current, teamToken, message));
+            updateRef.current((current) => {
+              const next=applyTeamMessage(current,teamToken,message);
+              if(next===current && message.type==="save-answer") window.setTimeout(()=>sendSnapshot(teamToken,conn),0);
+              return next;
+            });
           });
 
           const cleanup = () => {
@@ -241,6 +249,7 @@ export function useLiveHostNetwork(state, updateState) {
       && previous.live === state.live
       && previous.quizzes === state.quizzes
       && previous.teams === state.teams
+      && previous.teamRoundLocks === state.teamRoundLocks
     );
 
     if (answersOnlyChanged && !["leaderboard", "final"].includes(state.live?.teamScreen)) {
