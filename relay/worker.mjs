@@ -1,94 +1,103 @@
-// QuizPro cross-network WebSocket relay. No quiz content is publicly listed.
-// Durable Object state is scoped to a six-character session code.
+// Each quiz session has an isolated, authenticated WebSocket relay.
+// Only the host's registered team tokens are permitted to connect.
+const OPEN = 1;
+const validToken = token => typeof token === "string" && /^[a-z0-9-]{12,80}$/i.test(token);
+const playerMessages = new Set(["hello", "save-answer", "set-team-name", "lock-round", "tie-breaker-guess"]);
+
 export class QuizSession {
-  constructor(state, env) {
+  constructor(state) {
     this.state = state;
-    this.host = null;
-    this.teams = new Map();
-    this.allowed = new Set();
-    this.secret = null;
+    state.blockConcurrencyWhile(async () => {
+      this.credential = await state.storage.get("hostCredential");
+    });
+  }
+  current(tag) {
+    return this.state.getWebSockets(tag).find(ws => ws.readyState === OPEN);
+  }
+  send(ws, msg) {
+    if (ws?.readyState === OPEN) {
+      try { ws.send(JSON.stringify(msg)); } catch { try { ws.close(1011, "Relay send failed"); } catch {} }
+    }
+  }
+  closeTeams() {
+    for (const ws of this.state.getWebSockets("team")) {
+      try { ws.close(1012, "Host reconnecting"); } catch {}
+    }
   }
   async fetch(request) {
     const url = new URL(request.url);
-    if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
-      return new Response("WebSocket required", { status: 426 });
-    }
+    if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") return new Response("WebSocket required", {status:426});
     const role = url.searchParams.get("role");
     const token = url.searchParams.get("token") || "";
     const secret = url.searchParams.get("secret") || "";
-    if (role !== "host" && role !== "team") return new Response("Invalid role", { status: 403 });
+    const host = this.current("host");
     if (role === "host") {
-      if (!/^[a-f0-9]{32,128}$/i.test(secret)) return new Response("Invalid host secret", { status: 403 });
-      if (!this.secret) {
-        this.secret = await this.state.storage.get("hostSecret");
-        if (!this.secret) { this.secret = secret; await this.state.storage.put("hostSecret", secret); }
-      }
-      if (secret !== this.secret) return new Response("Session controlled by another host", { status: 403 });
-    } else if (!/^[a-z0-9-]{12,80}$/i.test(token)) {
-      return new Response("Invalid team token", { status: 403 });
-    }
-    const pair = new WebSocketPair();
-    const client = pair[0], server = pair[1];
-    server.accept();
-    if (role === "host") {
-      this.host?.close(1000, "Host reconnected");
-      this.host = server;
-      server.send(JSON.stringify({ type: "relay-ready" }));
-    } else {
-      this.teams.get(token)?.close(1000, "Team reconnected");
-      this.teams.set(token,server);
-      if (this.allowed.has(token) && this.host?.readyState === WebSocket.OPEN)
-        this.host.send(JSON.stringify({ type: "team-joined", token }));
-    }
-    server.addEventListener("message", async event => {
-      let msg; try { msg = JSON.parse(event.data); } catch { return; }
-      if (!msg || typeof msg !== "object") return;
-      if (role === "host") {
-        if (this.host !== server) return;
-        if (msg.type === "register" && Array.isArray(msg.tokens)) {
-          this.allowed = new Set(msg.tokens.filter(t => typeof t === "string" && /^[a-z0-9-]{12,80}$/i.test(t)).slice(0,200));
-          for (const [id, connection] of this.teams) {
-            if (this.allowed.has(id)) this.host.send(JSON.stringify({ type: "team-joined", token:id }));
-            else { connection.send(JSON.stringify({ type: "rejected", reason:"Invalid team QR code" })); connection.close(1008); }
-          }
-        } else if (msg.type === "snapshot" && typeof msg.token === "string") {
-          if (!this.allowed.has(msg.token)) return;
-          const conn = this.teams.get(msg.token);
-          if (conn?.readyState === WebSocket.OPEN && msg.payload?.type === "snapshot")
-            conn.send(JSON.stringify(msg.payload));
-        }
-      } else {
-        if (this.teams.get(token) !== server) return;
-        if (!this.host || this.host.readyState !== WebSocket.OPEN) return;
-        if (!this.allowed.has(token)) {
-          server.send(JSON.stringify({ type:"rejected", reason:"Invalid team QR code" })); server.close(1008); return;
-        }
-        if (msg.type === "hello" || msg.type === "save-answer" || msg.type === "set-team-name" || msg.type === "lock-round") {
-          this.host.send(JSON.stringify({ type:"team-message", token, payload:msg }));
-        }
-      }
-    });
-    const close = () => {
-      if (role === "host" && this.host === server) this.host = null;
-      if (role === "team" && this.teams.get(token) === server) {
-        this.teams.delete(token);
-        if (this.host?.readyState === WebSocket.OPEN)
-          this.host.send(JSON.stringify({ type:"team-left",token }));
-      }
-    };
-    server.addEventListener("close",close);
-    server.addEventListener("error",close);
+      if (!/^[a-f0-9]{48}$/i.test(secret)) return new Response("Invalid host secret", {status:403});
+      const expired = !host && this.credential?.expires < Date.now();
+      if (this.credential && !expired && this.credential.secret !== secret) return new Response("Session already controlled", {status:403});
+      this.credential = {secret, expires:Date.now()+86400000};
+      await this.state.storage.put("hostCredential",this.credential);
+      if (host) { try { host.close(1000,"Host reconnected"); } catch {} }
+      this.closeTeams();
+    } else if (role === "team") {
+      if (!validToken(token)) return new Response("Invalid team token",{status:403});
+      if (!host || !host.deserializeAttachment()?.tokens?.includes(token)) return new Response("Host unavailable or token unregistered",{status:503});
+      const previous = this.current("t:"+token);
+      if (previous) { try { previous.close(1000,"Team reconnected"); } catch {} }
+    } else return new Response("Invalid role",{status:403});
+    const [client,server] = Object.values(new WebSocketPair());
+    const id = crypto.randomUUID();
+    this.state.acceptWebSocket(server,role === "host" ? ["host"] : ["team","t:"+token]);
+    server.serializeAttachment(role === "host" ? {role,tokens:[]} : {role,token,id});
+    if (role === "host") this.send(server,{type:"relay-ready"});
+    else this.send(host,{type:"team-joined",token,id});
     return new Response(null,{status:101,webSocket:client});
   }
+  webSocketMessage(ws, raw) {
+    if (typeof raw !== "string") return;
+    let msg;
+    try { msg=JSON.parse(raw); } catch { return; }
+    if (!msg || typeof msg !== "object") return;
+    const info=ws.deserializeAttachment();
+    if (info?.role==="host") {
+      if (this.current("host") !== ws) return;
+      if (msg.type==="register" && Array.isArray(msg.tokens)) {
+        const tokens=[...new Set(msg.tokens.filter(validToken))].slice(0,200);
+        ws.serializeAttachment({...info,tokens});
+        for (const team of this.state.getWebSockets("team")) {
+          if (!tokens.includes(team.deserializeAttachment()?.token)) { this.send(team,{type:"rejected",reason:"This team QR code is no longer valid."}); try { team.close(1008,"Invalid team"); } catch {} }
+        }
+        this.send(ws,{type:"registered"});
+        return;
+      }
+      if (!validToken(msg.token) || !info.tokens.includes(msg.token)) return;
+      const team=this.current("t:"+msg.token);
+      if (!team || team.deserializeAttachment()?.id!==msg.id) return;
+      if (msg.type==="close") { try { team.close(1000,"Connection replaced"); } catch {} return; }
+      if (msg.type==="snapshot" && ["snapshot","rejected","session-finished"].includes(msg.payload?.type)) this.send(team,msg.payload);
+    } else if (info?.role==="team") {
+      if (this.current("t:"+info.token)!==ws || !playerMessages.has(msg.type)) return;
+      const host=this.current("host");
+      if (!host?.deserializeAttachment()?.tokens?.includes(info.token)) { try { ws.close(1012,"Host unavailable"); } catch {} return; }
+      if (msg.type==="hello" && msg.teamToken!==info.token) return;
+      this.send(host,{type:"team-message",token:info.token,id:info.id,payload:msg});
+    }
+  }
+  webSocketClose(ws) {
+    const info=ws.deserializeAttachment();
+    if (info?.role==="host" && !this.state.getWebSockets("host").some(other=>other!==ws && other.readyState===OPEN)) this.closeTeams();
+    if (info?.role==="team") this.send(this.current("host"),{type:"team-left",token:info.token,id:info.id});
+    try { ws.close(); } catch {}
+  }
+  webSocketError(ws) { this.webSocketClose(ws); }
 }
 export default {
   async fetch(request,env) {
     const url=new URL(request.url);
+    if(url.pathname==="/health") return new Response("QuizPro relay ready",{headers:{"Cache-Control":"no-store"}});
     const match=url.pathname.match(/^\/session\/([A-Z0-9]{6})$/);
     if (!match) return new Response("Not found",{status:404});
-    if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket")
-      return new Response("WebSocket required",{status:426});
-    const id=env.QUIZ_SESSIONS.idFromName(match[1]);
-    return env.QUIZ_SESSIONS.get(id).fetch(request);
+    if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") return new Response("WebSocket required",{status:426});
+    return env.QUIZ_SESSIONS.get(env.QUIZ_SESSIONS.idFromName(match[1])).fetch(request);
   }
 };

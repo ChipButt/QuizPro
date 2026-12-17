@@ -332,9 +332,12 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
       if (!failures) setError("");
       watch(id, 20000, "The live connection service is taking too long. Retrying…");
       try {
-        const Peer = RELAY_READY && RELAY_URL ? RelayPeer : await loadPeerJs();
+        // Start with the network-independent relay; old quizmaster tabs still
+        // work by falling back to their existing direct connection.
+        const tryRelay = RELAY_READY && RELAY_URL && failures % 2 === 0;
+        const Peer = tryRelay ? RelayPeer : await loadPeerJs();
         if (!isCurrent(id)) return;
-        watch(id, 18000, "The connection to the quiz host timed out. Retrying…");
+        watch(id, tryRelay ? 4000 : 18000, "The connection to the quiz host timed out. Retrying…");
         const peer = new Peer();
         peerRef.current = peer;
 
@@ -342,7 +345,7 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
           if (!isCurrent(id)) return;
           let conn;
           try {
-            conn = peer.connect(peerIdForSession(sessionCode), { reliable: true });
+            conn = peer.connect(peerIdForSession(sessionCode), { reliable: true, ...(tryRelay ? {teamToken} : {}) });
           } catch {
             retry(id, "Could not open the team connection. Retrying…");
             return;
@@ -350,7 +353,7 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
           connectionRef.current = conn;
           conn.on("open", () => {
             if (!isCurrent(id)) return;
-            watch(id, 30000, "Connected, but the quiz host has not sent the quiz data. Retrying…");
+            watch(id, tryRelay ? 10000 : 30000, "Connected, but the quiz host has not sent the quiz data. Retrying…");
             try { conn.send({ type: "hello", teamToken }); }
             catch { retry(id, "Could not send the join request. Retrying…"); }
           });
@@ -501,8 +504,7 @@ export function useLiveTeamNetwork(sessionCode, teamToken) {
     }
     const conn = connectionRef.current;
     if (!conn?.open) return false;
-    conn.send(message);
-    return true;
+    try { conn.send(message); return true; } catch { return false; }
   }, [previewMode]);
 
   return { snapshot, status, error, send };

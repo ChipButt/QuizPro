@@ -88,6 +88,7 @@ export function useLiveHostNetwork(state, updateState) {
   const stateRef = useRef(state);
   const updateRef = useRef(updateState);
   const peerRef = useRef(null);
+  const relayRef = useRef(null);
   const connectionsRef = useRef(new Map());
   const mediaCacheRef = useRef(new Map());
   const previousStateRef = useRef(state);
@@ -130,35 +131,43 @@ export function useLiveHostNetwork(state, updateState) {
       refreshConnectedTokens();
       peerRef.current?.destroy();
       peerRef.current = null;
+      relayRef.current?.destroy();
+      relayRef.current = null;
       return undefined;
     }
 
     let cancelled = false;
-    let reconnectTimer;
+    const timers = new Set();
+    const transportStatus = new Map();
     setStatus("connecting");
-
-    (RELAY_READY && RELAY_URL ? Promise.resolve(RelayPeer) : loadPeerJs())
-      .then((Peer) => {
+    function transportState(name, value) {
+      if (cancelled) return;
+      transportStatus.set(name, value);
+      const values = [...transportStatus.values()];
+      setStatus(values.includes("online") ? "online" : values.includes("connecting") ? "connecting" : values.includes("reconnecting") ? "reconnecting" : values.includes("code-conflict") ? "code-conflict" : "error");
+    }
+    function startPeer(Peer, name) {
         if (cancelled) return;
         const peer = new Peer(peerIdForSession(state.live.sessionCode));
-        peerRef.current = peer;
+        if (name === "relay") relayRef.current = peer;
+        else peerRef.current = peer;
         peer.setAllowedTokens?.((stateRef.current.teams || []).map(team => team.token));
-
-        peer.on("open", () => setStatus("online"));
+        peer.on("open", () => transportState(name, "online"));
         peer.on("disconnected", () => {
           if (cancelled) return;
-          setStatus("reconnecting");
-          reconnectTimer = window.setTimeout(() => {
+          transportState(name, "reconnecting");
+          const timer = window.setTimeout(() => {
+            timers.delete(timer);
+            if (cancelled) return;
             try {
               if (!peer.destroyed && peer.disconnected) peer.reconnect();
             } catch {
-              setStatus("error");
+              transportState(name, "error");
             }
           }, 1200);
+          timers.add(timer);
         });
-        peer.on("error", (error) => {
-          setStatus(error?.type === "unavailable-id" ? "code-conflict" : "error");
-        });
+        peer.on("error", (error) => transportState(name, error?.type === "unavailable-id" ? "code-conflict" : "error"));
 
         peer.on("connection", (conn) => {
           let teamToken = "";
@@ -184,7 +193,7 @@ export function useLiveHostNetwork(state, updateState) {
               return;
             }
 
-            if (!teamToken) return;
+            if (!teamToken || connectionsRef.current.get(teamToken) !== conn) return;
             updateRef.current((current) => applyTeamMessage(current, teamToken, message));
           });
 
@@ -198,22 +207,29 @@ export function useLiveHostNetwork(state, updateState) {
           conn.on("close", cleanup);
           conn.on("error", cleanup);
         });
-      })
-      .catch(() => setStatus("error"));
+    }
+    transportState("legacy", "connecting");
+    if (RELAY_READY && RELAY_URL) {
+      transportState("relay", "connecting");
+      try { startPeer(RelayPeer, "relay"); } catch { transportState("relay", "error"); }
+    }
+    loadPeerJs().then(Peer => startPeer(Peer, "legacy")).catch(() => transportState("legacy", "error"));
 
     return () => {
       cancelled = true;
-      window.clearTimeout(reconnectTimer);
+      timers.forEach(timer => window.clearTimeout(timer));
       connectionsRef.current.forEach((conn) => conn.close());
       connectionsRef.current.clear();
       refreshConnectedTokens();
       peerRef.current?.destroy();
       peerRef.current = null;
+      relayRef.current?.destroy();
+      relayRef.current = null;
     };
   }, [networkEnabled, state.live?.sessionCode]);
 
   useEffect(() => {
-    peerRef.current?.setAllowedTokens?.((state.teams || []).map(team => team.token));
+    relayRef.current?.setAllowedTokens?.((state.teams || []).map(team => team.token));
     const previous = previousStateRef.current;
     previousStateRef.current = state;
 
