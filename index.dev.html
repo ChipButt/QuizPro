@@ -15,5 +15,36 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+  <script>
+    (() => {
+      let checking = false;
+      let available = false;
+      const signature = doc => Array.from(doc.querySelectorAll('script[type="module"][src],link[rel="stylesheet"][href]')).map(el => el.getAttribute('src') || el.getAttribute('href')).join('|');
+      const initial = signature(document);
+      async function check() {
+        if (checking || available || !initial || !navigator.onLine) return;
+        checking = true;
+        try {
+          const url = new URL(location.href);
+          url.hash = '';
+          url.searchParams.set('_app_version_check', Date.now());
+          const response = await fetch(url, {cache:'no-store'});
+          if (!response.ok) return;
+          const next = signature(new DOMParser().parseFromString(await response.text(), 'text/html'));
+          if (next && next !== initial) {
+            available = true;
+            window.dispatchEvent(new CustomEvent('quizpro:update-available'));
+            document.documentElement.dataset.appUpdateAvailable = 'true';
+          }
+        } catch (_) {} finally { checking = false; }
+      }
+      window.quizProCheckForUpdate = check;
+      window.addEventListener('focus', check);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+      window.addEventListener('online', check);
+      setInterval(() => { if (!document.hidden) check(); }, 60000);
+      check();
+    })();
+    </script>
   </body>
 </html>
