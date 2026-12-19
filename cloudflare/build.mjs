@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 const out=process.argv[2];
 if(!out)throw Error('Specify build directory');
-const version="20261219.7";
+const version="20261219.8";
 const read=f=>readFileSync(f,'utf8');
 const base=read('assets/index.dev-BrPCxEjM.js');
 if(createHash('sha256').update(base).digest('hex')!=='a076b7e68b31876a107d73c9f6a43362a8f7897624d8dc502674628a7c8be6fb')throw Error('Review new Vite bundle');
@@ -36,6 +36,14 @@ function build(base,index,css,manifest,hook,style,api,version){
  js=change(js,'function Qv({state:l,updateState:u})','function Qv({state:l,updateState:u,library:ciLib})');
  js=change(js,'a.jsx(dv,{library:o}),o.remoteLoaded?a.jsxs(a.Fragment,{children:[a.jsx(rv,{updateState:u}),a.jsx(Qv,{...f})]}):null','o.remoteLoaded?a.jsx(Qv,{...f,library:o}):a.jsx(dv,{library:o})');
  js=change(js,'a.jsxs("div",{className:"simple-page-heading",children:[a.jsxs("div",{children:[a.jsx("h1",{children:"Quizzes"}),a.jsx("p",{children:"Build and store quizzes in rounds."})]}),a.jsxs("button",{className:"primary-button",onClick:Z,children:[a.jsx(Aa,{size:16})," New quiz"]})]})','a.jsx(ciQuizHeader,{library:ciLib,create:Z,update:u})');
+ js=change(js,"a.jsx(\"input\",{type:\"number\",min:\"1\",max:\"30\",value:me,onChange:O=>H(Number(O.target.value)||1)})","a.jsx(ciCountField,{value:me,setDraft:H})");
+ js=change(js,"const O=Q0({table:k,players:me})","if(!ciCountValid(me))return;const O=Q0({table:k,players:Number(me)})");
+ js=change(js,"onClick:fe,children:[a.jsx(Aa,{size:15}),\" Add team\"]","onClick:fe,disabled:!ciCountValid(me),children:[a.jsx(Aa,{size:15}),\" Add team\"]");
+ js=change(js,"a.jsx(\"input\",{type:\"number\",min:\"1\",max:\"30\",value:yt.players??1,onChange:O=>ze(yt.id,{players:Math.max(1,Number(O.target.value)||1)})})","a.jsx(ciCountField,{value:yt.players??1,save:count=>ze(yt.id,{players:count})},yt.id)");
+ js=change(js,"a.jsx(\"input\",{type:\"number\",min:\"1\",max:\"30\",value:C,onChange:ve=>Z(Math.max(1,Number(ve.target.value)||1))})","a.jsx(ciCountField,{value:C,setDraft:Z})");
+ js=change(js,"ee(\"add-preview-team\",{table:j,players:C})","if(!ciCountValid(C))return;ee(\"add-preview-team\",{table:j,players:Number(C)})");
+ js=change(js,"onClick:de,children:[a.jsx(Aa,{size:14}),\" Add Team\"]","onClick:de,disabled:!ciCountValid(C),children:[a.jsx(Aa,{size:14}),\" Add Team\"]");
+ js=change(js,"a.jsx(\"input\",{type:\"number\",min:\"1\",max:\"30\",value:q.players||1,onChange:ve=>ee(\"update-preview-team\",{teamId:q.id,patch:{players:Math.max(1,Number(ve.target.value)||1)}})})","a.jsx(ciCountField,{value:q.players||1,save:count=>ee(\"update-preview-team\",{teamId:q.id,patch:{players:count}})},q.id)");
  const styles=css+'\n'+style+'\n.ci-gate{display:grid;place-items:center;min-height:100dvh;background:#edf4f2;padding:18px;box-sizing:border-box}.ci-gate .ci-sync{width:min(100%,380px);padding:26px;box-sizing:border-box;box-shadow:0 12px 35px #13352813}.ci-gate form>*{width:100%;box-sizing:border-box}.ci-gate strong{font-size:24px;letter-spacing:-.6px;margin-bottom:8px}';
  const worker=Object.entries({html,bundle:js,styles,manifest}).map(([k,v])=>'const '+k+'='+JSON.stringify(v)+';').join('\n')+'\n'+api;
  return {worker,js,html};
@@ -110,7 +118,22 @@ function ciOverview({state,round,asked,live,mark,full,open,focus,timer}){
   }):h('p',null,'Waiting for teams…'))
  )
 }
-const hook=[ciOverview,ciQuizHeader,ciBoard,ciHistory,ciVideo,'let ciDb;',ciDraft,ciDownload,ciProof,ciCurrent,ciPassword,b1,dv].map(fn=>fn.toString()).join('\n');
+function ciCountValid(v){return /^\d{1,2}$/.test(String(v))&&Number(v)>=1&&Number(v)<=30}
+function ciCountField({value,setDraft,save}){
+ const [pending,setPending]=Q.useState(null);
+ const shown=pending??String(value);
+ return Q.createElement('input',{type:'text',inputMode:'numeric',autoComplete:'off',placeholder:'1–30',maxLength:2,required:true,
+  value:shown,'aria-invalid':!ciCountValid(shown),onFocus:e=>e.target.select(),
+  onChange:e=>{
+   const v=e.target.value;
+   if(!/^\d{0,2}$/.test(v))return;
+   if(setDraft)setDraft(v);
+   else{setPending(v);if(ciCountValid(v))save(Number(v))}
+  },
+  onBlur:()=>{if(save)setPending(null)}
+ })
+}
+const hook=[ciCountValid,ciCountField,ciOverview,ciQuizHeader,ciBoard,ciHistory,ciVideo,'let ciDb;',ciDraft,ciDownload,ciProof,ciCurrent,ciPassword,b1,dv].map(fn=>fn.toString()).join('\n');
 function ciHistory(source){
 const normalize = (value) => String(value ?? "").normalize("NFKD").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 const byQuestion = new Map();
