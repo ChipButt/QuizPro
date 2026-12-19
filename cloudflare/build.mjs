@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 const out=process.argv[2];
 if(!out)throw Error('Specify build directory');
-const version="20261219.8";
+const version="20261219.9";
 const read=f=>readFileSync(f,'utf8');
 const base=read('assets/index.dev-BrPCxEjM.js');
 if(createHash('sha256').update(base).digest('hex')!=='a076b7e68b31876a107d73c9f6a43362a8f7897624d8dc502674628a7c8be6fb')throw Error('Review new Vite bundle');
@@ -93,29 +93,31 @@ function ciQuizHeader({library:l,create,update}){
 }
 function ciOverview({state,round,asked,live,mark,full,open,focus,timer}){
  const h=Q.createElement,[picked,pick]=Q.useState(null);
- const total=state.teams.length;
- const qs=asked.map(q=>({q,num:round.questions.findIndex(x=>x.id===q.id)+1}));
+ const teams=state.teams,qs=asked.map(q=>({q,num:round.questions.findIndex(x=>x.id===q.id)+1}));
  const action=(label,onClick)=>h('button',{type:'button',onClick},label);
+ const selectedTeam=teams.find(t=>t.id===picked?.team),selectedQuestion=asked.find(q=>q.id===picked?.q);
+ const selectedAnswer=state.answers?.[picked?.q]?.[picked?.team];
  return h('section',{className:'ci-overview'+(full?' expanded':''),'aria-label':'Round answers'},
-  h('div',{className:'ci-round-bar'},
-   h('strong',null,'All answers'),action('One question',focus),action(full?'Close':'Full screen',open)),
-  h('div',{className:'ci-round-info'},h('strong',null,round.title||'Round'),h('span',null,total+' teams · '+qs.length+' asked'),full&&timer),
-  h('div',{className:'ci-all-teams'},total?state.teams.map(team=>{
-   const title=(team.table?'Table '+team.table+' · ':'')+(team.name||'Team');
-   const count=qs.filter(({q})=>state.answers?.[q.id]?.[team.id]?.text).length;
-   return h('section',{className:'ci-team-block',key:team.id},
-    h('div',{className:'ci-team-title'},h('strong',null,title),h('b',null,count+'/'+qs.length)),
-    h('div',{className:'ci-team-grid',style:{'--cols':Math.min(qs.length,10)}},qs.map(({q,num})=>{
-     const answer=state.answers?.[q.id]?.[team.id],status=answer?.status||'pending',selected=picked?.team===team.id&&picked?.q===q.id;
-     const symbol=({correct:'✓',half:'½',incorrect:'×'})[status]||'';
-     return h('div',{key:q.id,className:'ci-entry '+status+(selected?' chosen':'')},
-      h('button',{type:'button',className:'ci-response','aria-expanded':selected,onClick:()=>pick(selected?null:{team:team.id,q:q.id})},
-       h('b',null,'Q'+num),h('span',null,answer?.text||'—'),h('i',null,symbol)),
-      selected&&h('div',{className:'ci-override'},h('span',null,'Key: '+(q.answer||'Media answer')),
-       answer&&h('div',null,...[['0',0],['½',0.5],['✓',1]].map(([label,factor])=>h('button',{type:'button',key:label,'aria-label':title+' Q'+num+' · '+label,onClick:()=>{mark(q.id,team.id,Number(q.points??1)*factor);pick(null)}},label))))
-     )
-    })))
-  }):h('p',null,'Waiting for teams…'))
+  h('div',{className:'ci-round-bar'},h('strong',null,round.title||'Round'),h('span',null,teams.length+' teams'),action('One question',focus),action(full?'Close':'Full screen',open)),
+  full&&timer,
+  h('div',{className:'ci-matrix-scroll',style:{overflow:'auto',minHeight:0,flex:1}},
+   h('table',{className:'ci-score-matrix',style:{width:'100%',tableLayout:'fixed',borderCollapse:'separate',borderSpacing:0,fontSize:12}},
+    h('colgroup',null,h('col',{style:{width:'clamp(76px,12vw,150px)'}}),qs.map(({q})=>h('col',{key:q.id}))),
+    h('thead',null,h('tr',null,h('th',{scope:'col',style:{position:'sticky',left:0,top:0,zIndex:3,background:'#173449',color:'white',padding:5}},'Team'),qs.map(({q,num})=>h('th',{key:q.id,scope:'col',style:{position:'sticky',top:0,zIndex:2,background:q.id===live?.id?'#146452':'#173449',color:'white',padding:4,overflowWrap:'anywhere'}},h('div',null,'Q'+num),h('div',{style:{fontWeight:400}},q.answer||'Media answer'),h('small',null,teams.filter(t=>state.answers?.[q.id]?.[t.id]?.text?.trim?.()).length+'/'+teams.length))))),
+    h('tbody',null,teams.map((team,i)=>h('tr',{key:team.id,style:{background:i%2?'#edf2f8':'white'}},
+     h('th',{scope:'row',style:{position:'sticky',left:0,zIndex:1,background:i%2?'#edf2f8':'white',textAlign:'left',padding:5,overflowWrap:'anywhere'}},team.table&&h('small',null,team.table+' '),team.name||'Team'),
+     qs.map(({q,num})=>{
+      const answer=state.answers?.[q.id]?.[team.id],status=answer?.status||'pending',selected=picked?.team===team.id&&picked?.q===q.id;
+      const bg=({correct:'#d5f4e3',half:'#fff0c5',incorrect:'#fbe0e0'})[status]||'transparent';
+      return h('td',{key:q.id,style:{padding:1,borderBottom:'1px solid #d7e0ec',borderRight:'1px solid #d7e0ec',verticalAlign:'top',background:bg}},
+       h('button',{type:'button','aria-label':(team.name||'Team')+' Q'+num+' '+(answer?.text||'Waiting'),'aria-pressed':selected,onClick:()=>pick(selected?null:{team:team.id,q:q.id}),style:{display:'block',width:'100%',minHeight:32,border:selected?'2px solid #146452':'1px solid transparent',background:'transparent',color:'#102c48',font:'inherit',textAlign:'left',padding:3,whiteSpace:'normal',overflowWrap:'anywhere',cursor:'pointer'}},answer?.text||'—',h('b',null,({correct:' ✓',half:' ½',incorrect:' ×'})[status]||'')))
+     })))))),
+  !teams.length&&h('p',null,'Waiting for teams…'),
+  selectedTeam&&selectedQuestion&&h('div',{className:'ci-round-info',style:{flexWrap:'wrap',position:'sticky',bottom:0}},
+   h('strong',null,(selectedTeam.name||'Team')+' · Q'+(round.questions.findIndex(q=>q.id===selectedQuestion.id)+1)),
+   h('span',{style:{whiteSpace:'normal',overflowWrap:'anywhere'}},selectedAnswer?.text||'Waiting…'),
+   h('span',{style:{whiteSpace:'normal'}},'Key: '+(selectedQuestion.answer||'Media answer')),
+   ...[['0',0],['½',0.5],['✓',1]].map(([label,factor])=>h('button',{key:label,type:'button',disabled:!selectedAnswer,onClick:()=>{mark(selectedQuestion.id,selectedTeam.id,Number(selectedQuestion.points??1)*factor);pick(null)}},label)),action('Close',()=>pick(null)))
  )
 }
 function ciCountValid(v){return /^\d{1,2}$/.test(String(v))&&Number(v)>=1&&Number(v)<=30}
