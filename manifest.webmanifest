@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Chip In Quizzes",
+  "short_name": "Quiz In",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "quiz-in-logo-transparent.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
