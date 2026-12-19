@@ -22,6 +22,29 @@
       let available = false;
       const signature = doc => Array.from(doc.querySelectorAll('script[type="module"][src],link[rel="stylesheet"][href]')).map(el => el.getAttribute('src') || el.getAttribute('href')).join('|');
       const initial = signature(document);
+      function safeToReload() {
+        if (/^#\/join(?:\/|$)/i.test(location.hash)) return false;
+        try {
+          const raw = localStorage.getItem('quizmaster-pro-state-v2');
+          if (!raw) return true;
+          const state = JSON.parse(raw);
+          return !state.live?.sessionActive;
+        } catch (_) { return false; }
+      }
+      function showUpdate() {
+        if (document.getElementById('quizpro-update-button')) return;
+        const button = document.createElement('button');
+        button.id = 'quizpro-update-button';
+        button.type = 'button';
+        button.textContent = 'Update App';
+        button.style.cssText = 'position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:12px;z-index:10000;padding:10px 16px;border:0;border-radius:8px;background:#17643b;color:white;font:600 14px system-ui;box-shadow:0 2px 8px #0003';
+        button.onclick = () => {
+          if (!safeToReload()) { alert('Finish the live quiz before updating the app.'); return; }
+          if (!confirm('Make sure your quiz edits are saved to the shared library before updating. Update now?')) return;
+          location.reload();
+        };
+        document.body.appendChild(button);
+      }
       async function check() {
         if (checking || available || !initial || !navigator.onLine) return;
         checking = true;
@@ -34,6 +57,7 @@
           const next = signature(new DOMParser().parseFromString(await response.text(), 'text/html'));
           if (next && next !== initial) {
             available = true;
+            showUpdate();
             window.dispatchEvent(new CustomEvent('quizpro:update-available'));
             document.documentElement.dataset.appUpdateAvailable = 'true';
           }
